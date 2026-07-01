@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك الأسئلة التفاعلي - 50 سؤالاً - سورة آل عمران (102-105)</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #FAF7F2;
+    --bg-card: #FFFFFF;
+    --primary-dark: #1B3A2F;
+    --primary: #2D6A4F;
+    --primary-light: #52B788;
+    --gold: #D4A017;
+    --gold-light: #F4D03F;
+    --gold-dark: #B7950B;
+    --chalkboard-bg: #1E4D3B;
+    --chalkboard-border: #5C3A21;
+    --text-dark: #1A1A1A;
+    --text-medium: #444444;
+    --text-light: #666666;
+    --pink-bg: #FFE5EC; --pink-border: #FF8FAB; --pink-text: #8B1740;
+    --sky-bg: #E0F2FE; --sky-border: #0EA5E9; --sky-text: #075985;
+    --emerald-bg: #D1FAE5; --emerald-border: #10B981; --emerald-text: #065F46;
+    --amber-bg: #FEF3C7; --amber-border: #F59E0B; --amber-text: #78350F;
+    --correct: #047857;
+    --wrong: #DC2626;
+}
+
+html, body {
+    background: var(--bg-primary);
+    color: var(--text-dark);
+    font-family: 'Tajawal', 'Cairo', 'Amiri', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    direction: rtl;
+    text-align: right;
+    min-height: 100vh;
+}
+
+/* ==================== شريط التقدم العلوي ==================== */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 14px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.top-bar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.top-bar-stats {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.stat-chip {
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 160, 23, 0.4);
+    color: white;
+    font-weight: 600;
+}
+
+.print-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 22px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.print-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(212, 160, 23, 0.4);
+}
+
+/* شريط التقدم */
+.progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    transition: width 0.4s ease;
+    border-radius: 2px;
+}
+
+/* ==================== الحاوية الرئيسية ==================== */
+.app-container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 16px 100px;
+}
+
+/* ==================== بطاقة السؤال ==================== */
+.question-card {
+    background: white;
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-top: 5px solid var(--primary);
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #E5E7EB;
+}
+
+.q-number {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 2px 6px rgba(45, 106, 79, 0.15);
+}
+
+.q-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.meta-chip {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.difficulty-medium {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+}
+
+.difficulty-hard {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #DC2626;
+}
+
+.meta-location {
+    background: #DBEAFE;
+    color: #1E40AF;
+    border: 1px solid #3B82F6;
+}
+
+.meta-topic {
+    background: #EDE9FE;
+    color: #5B21B6;
+    border: 1px solid #7C3AED;
+}
+
+/* نص السؤال */
+.question-text {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border-right: 5px solid var(--gold);
+    border-radius: 12px;
+}
+
+.q-icon {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.q-body {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.75;
+    flex: 1;
+}
+
+/* البدائل */
+.options-container {
+    margin-bottom: 20px;
+}
+
+.options-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-medium);
+    margin-bottom: 12px;
+    padding-right: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border: 2.5px solid;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+    position: relative;
+}
+
+.option:hover:not(.answered) {
+    transform: translateX(-4px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.option[data-color="pink"] { background: var(--pink-bg); border-color: var(--pink-border); color: var(--pink-text); }
+.option[data-color="sky"] { background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text); }
+.option[data-color="emerald"] { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+.option[data-color="amber"] { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+
+.option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+    color: white;
+}
+
+.option[data-color="pink"] .option-letter { background: var(--pink-border); }
+.option[data-color="sky"] .option-letter { background: var(--sky-border); }
+.option[data-color="emerald"] .option-letter { background: var(--emerald-border); }
+.option[data-color="amber"] .option-letter { background: var(--amber-border); }
+
+.option-text {
+    flex: 1;
+    line-height: 1.6;
+}
+
+.option-mark {
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s ease;
+}
+
+.option.answered .option-mark {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.mark-correct {
+    background: var(--correct);
+    color: white;
+    box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.2);
+}
+
+.mark-wrong {
+    background: var(--wrong);
+    color: white;
+}
+
+/* حالات بعد الإجابة */
+.option.correct-answer {
+    border-width: 3px;
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.2);
+}
+
+.option.wrong-answer {
+    opacity: 0.7;
+}
+
+.option.answered {
+    cursor: default;
+}
+
+.option.answered:hover {
+    transform: none;
+}
+
+/* رسالة بعد الإجابة */
+.answer-feedback {
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    display: none;
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.answer-feedback.show {
+    display: block;
+}
+
+.feedback-correct {
+    background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+    color: var(--correct);
+    border: 2px solid var(--correct);
+}
+
+.feedback-wrong {
+    background: linear-gradient(135deg, #FEE2E2, #FECACA);
+    color: var(--wrong);
+    border: 2px solid var(--wrong);
+}
+
+/* ==================== قسم الشرح (يظهر بعد الإجابة) ==================== */
+.explanation-section {
+    display: none;
+    margin-top: 24px;
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.explanation-section.show {
+    display: block;
+}
+
+.explanation-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* القاعدة الذهبية */
+.golden-rule-box {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FDE68A 100%);
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 4px 18px rgba(212, 160, 23, 0.25);
+}
+
+.crown {
+    position: absolute;
+    top: -22px;
+    right: 22px;
+    font-size: 32px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(212, 160, 23, 0.5);
+    border: 3px solid white;
+}
+
+.rule-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.rule-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    margin: 8px 0 12px 0;
+}
+
+.rule-content {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #5C3A0F;
+    font-weight: 500;
+    text-align: justify;
+}
+
+/* شرح المعلم */
+.teacher-explanation {
+    display: flex;
+    gap: 18px;
+    background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+    border: 2px solid #0EA5E9;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.teacher-avatar {
+    flex-shrink: 0;
+    width: 110px;
+    text-align: center;
+}
+
+.teacher-avatar img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.teacher-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-top: 6px;
+    padding: 3px 10px;
+    background: white;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.teacher-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.teacher-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #075985;
+    margin-bottom: 10px;
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.teacher-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #0C4A6E;
+    text-align: justify;
+}
+
+/* السبورة الخضراء */
+.chalkboard-container {
+    margin-bottom: 20px;
+}
+
+.chalkboard-frame {
+    background: linear-gradient(135deg, #8B5A2B 0%, #6B4423 50%, #5C3A21 100%);
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 
+        inset 0 0 0 2px rgba(0,0,0,0.2),
+        0 6px 18px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.chalkboard-frame::before,
+.chalkboard-frame::after {
+    content: '';
+    position: absolute;
+    background: #3D2817;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    top: 8px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 0 0 4px #5C3A21;
+}
+
+.chalkboard-frame::before { right: 8px; }
+.chalkboard-frame::after { left: 8px; }
+
+.chalkboard-inner {
+    background: linear-gradient(135deg, #1E4D3B 0%, #0F3525 100%);
+    border-radius: 5px;
+    padding: 22px 24px;
+    color: #F5F5F0;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    min-height: 120px;
+    background-image: 
+        radial-gradient(ellipse at top, rgba(255,255,255,0.05) 0%, transparent 70%),
+        radial-gradient(ellipse at bottom right, rgba(255,255,255,0.03) 0%, transparent 60%);
+}
+
+.chalkboard-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #F4D03F;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chalkboard-divider {
+    height: 1px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.4) 0, rgba(255,255,255,0.4) 3px, transparent 3px, transparent 6px);
+    margin: 8px 0 14px 0;
+}
+
+.chalkboard-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chalkboard-step {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #F5F5F0;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.4);
+    padding: 4px 0;
+}
+
+.step-bullet {
+    color: #F4D03F;
+    font-weight: bold;
+    margin-left: 6px;
+}
+
+.chalk-tray {
+    margin-top: 10px;
+    height: 8px;
+    background: linear-gradient(180deg, #6B4423, #3D2817);
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 12px;
+}
+
+.chalk-piece {
+    width: 22px;
+    height: 4px;
+    background: #F5F5F0;
+    border-radius: 2px;
+}
+
+.chalk-piece.white { background: white; }
+
+.eraser {
+    width: 16px;
+    height: 6px;
+    background: linear-gradient(180deg, #C0C0C0 30%, #696969 100%);
+    border-radius: 1px;
+}
+
+/* سؤال التغذية الراجعة */
+.feedback-box {
+    background: linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 100%);
+    border: 2px solid #7C3AED;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #A78BFA;
+}
+
+.feedback-icon {
+    font-size: 22px;
+}
+
+.feedback-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #5B21B6;
+    font-family: 'Cairo', sans-serif;
+}
+
+.feedback-question {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #4C1D95;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-style: italic;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 8px;
+    border-right: 3px solid #7C3AED;
+}
+
+.feedback-answer {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--text-dark);
+    border-right: 4px solid #7C3AED;
+    text-align: justify;
+}
+
+.answer-label {
+    font-weight: 800;
+    color: #7C3AED;
+    margin-left: 4px;
+}
+
+/* ==================== أزرار التنقل ==================== */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 26px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(45, 106, 79, 0.4);
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.nav-btn.prev { background: linear-gradient(135deg, #6B7280, #4B5563); }
+
+.question-counter {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: white;
+    padding: 8px 18px;
+    border-radius: 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    font-family: 'Cairo', sans-serif;
+}
+
+/* ==================== شاشة البداية ==================== */
+.start-screen {
+    text-align: center;
+    padding: 40px 24px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    margin-top: 20px;
+}
+
+.start-screen h1 {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.start-screen .subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 22px;
+}
+
+.start-screen .unit-info {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(212, 160, 23, 0.4);
+    border-radius: 12px;
+    padding: 14px 22px;
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+.start-screen .start-stats {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 24px 0;
+    flex-wrap: wrap;
+}
+
+.start-screen .start-stat {
+    background: rgba(255,255,255,0.1);
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 160, 23, 0.3);
+    min-width: 100px;
+}
+
+.start-screen .start-stat-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold-light);
+}
+
+.start-screen .start-stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+}
+
+.start-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    border: none;
+    padding: 14px 38px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 16px;
+    box-shadow: 0 4px 14px rgba(212, 160, 23, 0.5);
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(212, 160, 23, 0.7);
+}
+
+.start-features {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.start-feature {
+    background: rgba(82, 183, 136, 0.15);
+    border: 1px solid rgba(82, 183, 136, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* ==================== شاشة النهاية ==================== */
+.finish-screen {
+    text-align: center;
+    padding: 40px 24px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    margin-top: 20px;
+}
+
+.finish-screen h2 {
+    font-size: 32px;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.score-display {
+    background: rgba(0,0,0,0.25);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 24px auto;
+    max-width: 380px;
+    border: 2px solid var(--gold);
+}
+
+.score-num {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 16px;
+    color: rgba(255,255,255,0.9);
+    margin-top: 8px;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 26px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 4px 12px rgba(212, 160, 23, 0.4);
+}
+
+/* ==================== أنماط الطباعة ==================== */
+@media print {
+    body {
+        background: white;
+        font-size: 11px;
+    }
+    
+    .top-bar {
+        position: static;
+        background: var(--primary-dark) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 8px 12px;
+    }
+    
+    .print-btn, .nav-buttons, .start-btn, .restart-btn {
+        display: none !important;
+    }
+    
+    .app-container {
+        padding: 8px;
+        max-width: 100%;
+    }
+    
+    .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 12px 14px;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-bottom: 12px;
+    }
+    
+    .explanation-section {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+    
+    .option {
+        break-inside: avoid;
+    }
+    
+    .option.answered .option-mark {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+    }
+    
+    .answer-feedback {
+        display: block !important;
+    }
+    
+    /* عرض كل الأسئلة في الطباعة */
+    .question-card {
+        display: block !important;
+    }
+    
+    .question-card.hidden-for-print {
+        display: block !important;
+    }
+    
+    .start-screen, .finish-screen {
+        display: none !important;
+    }
+    
+    .chalkboard-frame, .chalkboard-inner, .golden-rule-box, 
+    .teacher-explanation, .feedback-box, .option {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 600px) {
+    .question-card {
+        padding: 18px 16px;
+    }
+    
+    .q-body {
+        font-size: 15px;
+    }
+    
+    .option {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    
+    .teacher-explanation {
+        flex-direction: column;
+    }
+    
+    .teacher-avatar {
+        width: 100%;
+    }
+    
+    .top-bar-title {
+        font-size: 13px;
+    }
+    
+    .q-number {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- شريط علوي -->
+<div class="top-bar">
+    <div>
+        <div class="top-bar-title">
+            <span>📚</span>
+            <span>بنك الأسئلة التفاعلي - سورة آل عمران (102-105)</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+    </div>
+    <div class="top-bar-stats">
+        <span class="stat-chip" id="answeredCounter">0 / 50</span>
+        <span class="stat-chip" id="scoreCounter">⭐ 0</span>
+        <button class="print-btn" onclick="window.print()">
+            <span>🖨️</span>
+            <span>طباعة PDF</span>
+        </button>
+    </div>
+</div>
+
+<!-- الحاوية الرئيسية -->
+<div class="app-container" id="appContainer">
+    <!-- شاشة البداية -->
+    <div class="start-screen" id="startScreen">
+        <h1>بنك الأسئلة التفاعلي</h1>
+        <div class="subtitle">50 سؤالاً متوسطاً وصعباً مع الشرح الكامل</div>
+        
+        <div class="unit-info">
+            <div style="font-size: 14px; color: var(--gold-light); margin-bottom: 6px;">الوحدة الأولى • الدرس الأول</div>
+            <div style="font-size: 20px; font-weight: 700; font-family: 'Amiri', serif;">سورة آل عمران، الآيات الكريمة (102-105)</div>
+        </div>
+        
+        <div class="start-stats">
+            <div class="start-stat">
+                <div class="start-stat-num">50</div>
+                <div class="start-stat-label">سؤال</div>
+            </div>
+            <div class="start-stat">
+                <div class="start-stat-num">23</div>
+                <div class="start-stat-label">متوسط</div>
+            </div>
+            <div class="start-stat">
+                <div class="start-stat-num">27</div>
+                <div class="start-stat-label">صعب</div>
+            </div>
+        </div>
+        
+        <div class="start-features">
+            <div class="start-feature">✓ البدائل الملونة</div>
+            <div class="start-feature">✓ شرح المعلم</div>
+            <div class="start-feature">✓ السبورة الخضراء</div>
+            <div class="start-feature">👑 القاعدة الذهبية</div>
+            <div class="start-feature">💬 التغذية الراجعة</div>
+            <div class="start-feature">🖨️ قابل للطباعة PDF</div>
+        </div>
+        
+        <button class="start-btn" onclick="startQuiz()">
+            <span>ابدأ الأسئلة</span>
+            <span>←</span>
+        </button>
+    </div>
+    
+    <!-- بطاقة السؤال (تملأ ديناميكياً) -->
+    <div id="questionContainer"></div>
+    
+    <!-- أزرار التنقل -->
+    <div class="nav-buttons" id="navButtons" style="display: none;">
+        <button class="nav-btn prev" onclick="prevQuestion()" id="prevBtn">
+            <span>→</span>
+            <span>السابق</span>
+        </button>
+        <div class="question-counter" id="qCounter">1 / 50</div>
+        <button class="nav-btn" onclick="nextQuestion()" id="nextBtn">
+            <span>التالي</span>
+            <span>←</span>
+        </button>
+    </div>
+</div>
+
+<script>
+// بيانات الأسئلة
+const QUESTIONS = [{"id": 1, "topic": "تقوى الله تعالى", "difficulty": "متوسط", "location": "ص8، فقرة1", "question": "ما المعنى الإجمالي لتقوى الله تعالى كما وردت في الآية الكريمة ﴿وَاتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ﴾؟", "options": [{"text": "الخوف من الله في السر فقط", "correct": false}, {"text": "الالتزام بأوامر الله واجتناب نواهيه في كل الأحوال", "correct": true}, {"text": "أداء الصلوات الخمس فقط", "correct": false}, {"text": "الامتناع عن المعاصي في رمضان فقط", "correct": false}], "rule": "تقوى الله حق تقاته: التزام دائم بالأوامر واجتناب النواهي في كل قول وفعل ومعاملة، لا في موسم دون آخر.", "teacher": "عزيزي الطالب، تقوى الله ليست مجرد خوف عاطفي، بل هي التزام عملي. فالتقوى حق تقاتها تعني أن تكون في حالة مراقبة دائمة لله تعالى، فتؤدي ما أمر الله به كاملاً، وتتجنب ما نهى عنه تماماً، سواء في عباداتك أو معاملاتك أو علاقاتك مع الناس. تذكر أن بعض الصحابة فهموا التقوى على أنها أداء الفرائض فقط، بينما هي أشمل من ذلك؛ تشمل كل صغيرة وكبيرة في حياتك.", "chalkboard": ["الخطوة 1: فهم لفظ «حق تقاته» أي بأقصى ما يمكن من التقوى", "الخطوة 2: ربط التقوى بالالتزام بالأوامر واجتناب النواهي", "الخطوة 3: التعميم: التقوى في كل الأقوال والأفعال والمعاملات", "النتيجة: التقوى حالة دائمة لا مؤقتة"], "feedback_q": "لماذا وردت التقوى في الآية بصيغة «حق تقاته» ولم تقتصر على «اتقوا الله» فحسب؟", "feedback_a": "للإشارة إلى أن التقوى لها مراتب ودرجات، والمطلوب من المسلم أن يبلغ أعلى مراتبها، لا أدناها. فـ«حق تقاته» تعبِّر عن القمة في الاتقاء، لا عن الحد الأدنى."}, {"id": 2, "topic": "تقوى الله تعالى", "difficulty": "متوسط", "location": "ص8، فقرة2", "question": "ورد في الآية الكريمة ﴿وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ﴾، ما المفهوم الصحيح لهذا التوجيه؟", "options": [{"text": "يجب أن يسلم الإنسان عند الموت فقط", "correct": false}, {"text": "يجب أن يلتزم المسلم بالإسلام حتى آخر لحظة من حياته", "correct": true}, {"text": "الإسلام مقصور على زمان الموت", "correct": false}, {"text": "الموت بيد الإنسان يختار وقته", "correct": false}], "rule": "الإسلام التزام دائم: يجب أن يستمر المسلم في الالتزام بدينه حتى آخر لحظة من حياته، لأن الأعمال بالخواتيم.", "teacher": "يا بني، بعض الشباب يؤجل التوبة والالتزام ظناً منه أن العمر طويل. هذه الآية ترد على ذلك التفكير وتؤكد أن المسلم يجب أن يبقى على إسلامه متمسكاً به حتى يلقى الله. فلا أحد يعلم متى يأتيه الأجل، و«الأعمال بالخواتيم» كما أخبر النبي صلى الله عليه وسلم. لذا احرص على أن تكون في كل لحظة من حياتك على حالٍ يرضي الله.", "chalkboard": ["الخطوة 1: فهم النهي «ولا تموتن»: نهي عن الموت على غير الإسلام", "الخطوة 2: النهي عن الموت يستلزم الأمر بالالتزام طوال الحياة", "الخطوة 3: لا أحد يضمن متى الموت", "النتيجة: الالتزام بالإسلام حالة دائمة حتى الموت"], "feedback_q": "كيف نفهم الحديث الشريف «الأعمال بالخواتيم» في ضوء هذه الآية؟", "feedback_a": "الحديث يؤكد المعنى نفسه: ما يهم هو الحال التي يموت عليها الإنسان. فقد يموت الإنسان على طاعة فيدخل الجنة، وقد يموت على معصية فيكون عرضة للعذاب. لذلك يجب الحذر من تأجيل التوبة والالتزام."}, {"id": 3, "topic": "تقوى الله تعالى", "difficulty": "صعب", "location": "ص8، فقرة2", "question": "لماذا جاء التوجيه الإلهي ﴿وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ﴾ بعد الأمر بالتقوى مباشرة؟", "options": [{"text": "لأن الموت بيد الإنسان", "correct": false}, {"text": "لأن استمرار التقوى حتى الموت دليل صدقها، فالأعمال بالخواتيم", "correct": true}, {"text": "لأن الإسلام يُختصر في لحظة الموت", "correct": false}, {"text": "لا توجد علاقة بين الآيتين", "correct": false}], "rule": "ترتيب التوجيهات في القرآن مقصود: التقوى أولاً، ثم الثبات عليها حتى الموت؛ فمن صدقت تقواه ثبت حتى آخر لحظة.", "teacher": "هذا سؤال عميق يا طالب العزيز. ترتيب الآيات في القرآن الكريم ليس عشوائياً، بل له دلالات. فبعد أن أمر الله بالتقوى حق تقاتها، جاء التوجيه بالثبات على الإسلام حتى الموت، ليدل على أن التقوى الحقيقية يجب أن تستمر ولا تنقطع. فمن صدقت تقواه ثبت عليها حتى آخر لحظة. تذكر قصة الرجل الذي قتل تسعاً وتسعين نفساً، فلما أراد التوبة ومات في الطريق كان من أهل الجنة لأنه مات على توبة صادقة.", "chalkboard": ["الخطوة 1: الترتيب في القرآن مقصود وله حكمة", "الخطوة 2: التقوى ← سبب ← الثبات على الإسلام", "الخطوة 3: من صدقت تقواه استمر عليها حتى الموت", "النتيجة: الترتيب يدل على أن التقوى الصادقة دائمة لا منقطعة"], "feedback_q": "ما الفرق بين من يتقي الله في شبابه ثم يضعف، ومن يتقي الله حتى آخر لحظة؟", "feedback_a": "الأول ربما يختم له بغير خير، والثاني ختم له بخير ودخل في قوله صلى الله عليه وسلم «الأعمال بالخواتيم». فالمهم كيف يختم الإنسان لا كيف يبدأ."}, {"id": 4, "topic": "تقوى الله تعالى", "difficulty": "صعب", "location": "ص8، فقرة3", "question": "في قضية «تأجيل الشباب أداء الفرائض بحجة أن العمر طويل»، ما الحجة القرآنية التي يمكن الاستدلال بها؟", "options": [{"text": "﴿وَاتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ﴾ و﴿وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ﴾", "correct": true}, {"text": "﴿وَكُنتُ شَهِيدًا عَلَيْهِمْ﴾", "correct": false}, {"text": "﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾", "correct": false}, {"text": "﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾", "correct": false}], "rule": "الاستدلال بالآيات: التأجيل مخالف للتقوى التي يجب أن تكون دائمة، ومخالف للأمر بالثبات على الإسلام حتى الموت.", "teacher": "عزيزي الطالب، عند النقاش مع من يؤجل التوبة أو الفرائض، استدل بهاتين الآيتين: الأولى تأمر بالتقوى حق تقاتها (أي بأعلى درجاتها دون تأجيل)، والثانية تنهى عن الموت إلا على الإسلام (أي الالتزام المستمر). هاتان الآيتان تردان على من يقول «سأتوب في الكبر» أو «سأصلي عند الزواج»، فلا أحد يضمن أجله.", "chalkboard": ["الخطوة 1: تحديد القضية محل النقاش (تأجيل الفرائض)", "الخطوة 2: الآية الأولى: التقوى حق تقاتها (دوام دون تأجيل)", "الخطوة 3: الآية الثانية: الثبات حتى الموت (لا تأجيل)", "النتيجة: التأجيل مخالف لصريح الآيتين"], "feedback_q": "ما الأسباب النفسية التي تدفع الشباب لتأجيل أداء الفرائض رغم علمهم بحكمها؟", "feedback_a": "منها: الغرور بالشباب والصحة، طول الأمل، الانشغال بالملذات، ضعف الإيمان، صحبة السوء، الاغترار برحمة الله دون العمل. والعلاج: تذكر الموت كثيراً، ومجالسة الصالحين، والتأمل في الآيات."}, {"id": 5, "topic": "تقوى الله تعالى", "difficulty": "متوسط", "location": "ص8، فقرة1", "question": "أيٌّ من الآتي يمثِّل تطبيقاً عملياً لتقوى الله في المعاملات؟", "options": [{"text": "أداء الصلاة في المسجد فقط", "correct": false}, {"text": "الصدق في البيع والشراء واجتناب الغش", "correct": true}, {"text": "صيام النوافل", "correct": false}, {"text": "قراءة القرآن يومياً", "correct": false}], "rule": "التقوى تشمل العبادات والمعاملات: من لم يكن تقياً في معاملاته لم تكفه عباداته. والصدق في البيع من أعظم صور التقوى في المعاملات.", "teacher": "الطالب العزيز، انتبه أن التقوى ليست في العبادات فقط، بل في كل مجالات الحياة. فالصدق في البيع، والعدل في الميزان، والوفاء بالعهود، وعدم الغش، كلها من صور التقوى. وقد قال النبي صلى الله عليه وسلم: «التاجر الصدوق الأمين مع النبيين والصديقين والشهداء». فكن تقياً في بيعك وشرائك وعملك، لا فقط في مسجدك.", "chalkboard": ["الخطوة 1: التقوى تشمل العبادات والمعاملات والأخلاق", "الخطوة 2: المعاملات: البيع، الشراء، العقود، الوظيفة", "الخطوة 3: الصدق واجتناب الغش من أعظم صور التقوى", "النتيجة: التاجر الصدوق مع النبيين يوم القيامة"], "feedback_q": "اذكر مثالين على صور التقوى في علاقة الطالب بزملائه في المدرسة.", "feedback_a": "1) عدم الغش في الامتحانات احتراماً لنظام الله. 2) النصح لزملائه ومساعدة الضعيف منهم وعدم التنمر عليه. 3) حفظ الأسرار وعدم إفشائها. 4) الصدق في الحديث عنهم."}, {"id": 6, "topic": "تقوى الله تعالى", "difficulty": "صعب", "location": "ص8، فقرة2", "question": "ما العلاقة الشرعية بين قوله تعالى ﴿وَاتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ﴾ وقوله ﴿فَاتَّقُوا اللَّهَ مَا اسْتَطَعْتُمْ﴾ في سورة التغابن؟", "options": [{"text": "آية آل عمران منسوخة بآية التغابن", "correct": false}, {"text": "آية التغابن تبين المراد من آية آل عمران: التقوى بحسب الاستطاعة", "correct": true}, {"text": "لا علاقة بين الآيتين", "correct": false}, {"text": "آية آل عمران خاصة بالصحابة فقط", "correct": false}], "rule": "الجمع بين الآيات: التقوى المطلقة في آل عمران مفسَّرة بآية التغابن بأنها بحسب الاستطاعة؛ فلا يكلف الله نفساً إلا وسعها.", "teacher": "سؤال دقيق ومهم. بعض الناس يتوهمون تعارضاً بين الآيتين، والصواب أنه لا تعارض. آية آل عمران تبيِّن المطلوب النظري (التقوى حق تقاتها)، وآية التغابن تبين القدرة العملية (ما استطعتم). فالله يطلب منك التقوى الكاملة، لكنه لا يكلفك فوق طاقتك. فاجتهد في التقوى بقدر استطاعتك، فإذا قصرت في بعض الأحيان فاستغفر ولا تيأس، فالله يعلم ضعفك.", "chalkboard": ["الخطوة 1: آية آل عمران: المطلوب النظري للتقوى", "الخطوة 2: آية التغابن: القدرة العملية (ما استطعتم)", "الخطوة 3: العلاقة: التفسير لا النسخ", "النتيجة: التقوى بحسب الاستطاعة مع الاجتهاد"], "feedback_q": "هل يعني «ما استطعتم» التساهل في التقوى؟ ولماذا؟", "feedback_a": "لا، بل يعني بذل الجهد الممكن دون تكليف فوق الطاقة. فالمسلم يجتهد في التقوى بقدر ما يستطيع، فإن قصر في بعض الأحيان استغفر، ولا يتكاسل بحجة «أنا أتقي ما استطعت». فالاستطاعة تشمل بذل الجهد، لا مجرد الفعل اليسير."}, {"id": 7, "topic": "تقوى الله تعالى", "difficulty": "متوسط", "location": "ص8، فقرة2", "question": "ضمن مفهوم التقوى، ما الأمر الذي يحقق معنى «حق تقاته»؟", "options": [{"text": "الاجتناب عن المحرمات الكبيرة فقط", "correct": false}, {"text": "الالتزام بالأوامر واجتناب النواهي في كل الأقوال والأفعال والمعاملات", "correct": true}, {"text": "الاكتفاء بأداء الفرائض", "correct": false}, {"text": "الانقطاع للعبادة وترك الدنيا", "correct": false}], "rule": "حق التقوى = الالتزام بالأوامر + اجتناب النواهي + في كل الأقوال والأفعال والمعاملات، وهذا هو الجامع.", "teacher": "يا بني، انتبه أن «حق التقوى» لا تتحقق إلا بالأمرين معاً: فعل المأمورات وترك المنهيات، وفي كل مجالات الحياة لا في جانب دون آخر. فمن صلى ولم يصدق في الحديث فليس بمتقٍّ حق تقاته. ومن اجتنب الخمر لكن عقَّ والديه فليس بمتقٍّ حق تقاته. فالتقوى المتكاملة تشمل كل جوانب حياتك.", "chalkboard": ["الخطوة 1: «حق التقوى» لها شرطان: فعل الأوامر + ترك النواهي", "الخطوة 2: تشمل الأقوال والأفعال والمعاملات", "الخطوة 3: لا تتحقق في جانب دون آخر", "النتيجة: التقوى المتكاملة في كل المجالات"], "feedback_q": "هل يكفي أداء الفرائض لتحقيق «حق التقوى»؟ علِّل.", "feedback_a": "لا يكفي، لأن الفرائض جزء من الأوامر، وهناك أيضاً النوافل والآداب والمروءات وحقوق العباد. وحق التقوى تستلزم التزاماً شاملاً يجمع الفرائض والنوافل واجتناب جميع المحرمات والمكروهات."}, {"id": 8, "topic": "تقوى الله تعالى", "difficulty": "صعب", "location": "ص8، فقرة3", "question": "ما الأثر التربوي المنطقي لتأجيل الشباب أداء الفرائض بحجة طول العمر؟", "options": [{"text": "زيادة الإقبال على العبادة", "correct": false}, {"text": "الاستخفاف بالتكاليف والوقوع في المعاصي تدريجياً، ثم صعوبة التوبة", "correct": true}, {"text": "سرعة التوبة النصوح", "correct": false}, {"text": "تقوية الإرادة", "correct": false}], "rule": "تأجيل التوبة خطر: التساهل بالصغائر يقود إلى الكبائر، وتأجيل الفرائض يقود إلى تركها بالكلية، فالحذر الحذر.", "teacher": "عزيزي الطالب، التأجيل مرض خطير. من يؤجل الصلاة اليوم بحجة شبابه، يؤجلها غداً بحجة انشغاله، وبعد غد بحجة عائلته، وهكذا حتى يموت ولم يصلِّ. والشيطان يعده ويمنيه: «أنت شاب، متّع نفسك، سترجع في الكبر»، وما درى أن الموت قد يأتي في الشباب. فاحذر من تلبيسات الشيطان، وابدأ التوبة الآن، فالآن أقرب من غد.", "chalkboard": ["الخطوة 1: تأجيل الفرائض = استخفاف بالتكاليف", "الخطوة 2: الاستخفاف بالصغائر يقود إلى الكبائر", "الخطوة 3: تراكم المعاصي يصعِّب التوبة", "النتيجة: خطر الموت على معصية"], "feedback_q": "اقترح ثلاث وسائل عملية تساعد الشاب على عدم تأجيل التوبة والالتزام.", "feedback_a": "1) تذكر الموت كثيراً وزيارة القبور. 2) مجالسة الصالحين والابتعاد عن صحبة السوء. 3) وضع جدول يومي للعبادات ومحاسبة النفس. 4) قراءة سير التائبين والصالحين."}, {"id": 9, "topic": "التمسك بالإسلام", "difficulty": "متوسط", "location": "ص8، فقرة4", "question": "ما المراد بـ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا﴾ في الآية الكريمة 103؟", "options": [{"text": "الاعتصام بحبل مادي من الجنة", "correct": false}, {"text": "التمسك بالإسلام والقرآن الكريم جميعاً", "correct": true}, {"text": "الاعتصام بحبل القبيلة", "correct": false}, {"text": "التعلق بالدنيا", "correct": false}], "rule": "حبل الله = الإسلام والقرآن. التمسك بهما أساس وحدة الأمة وقوتها، والتفلُّت عنهما سبب ضعفها وتفرقها.", "teacher": "الطالب الحبيب، حبل الله في الآية عند المفسرين يعني الإسلام أو القرآن الكريم، وكلاهما متلازمان. فمن تمسك بالقرآن فقد تمسك بالإسلام، ومن تمسك بالإسلام عمل بالقرآن. والأمر بالاعتصام جاء بصيغة الجمع «جميعاً»، ليدل على أن التمسك يجب أن يكون جماعياً، فلا يتمسك فرد دون آخر، بل الأمة كلها.", "chalkboard": ["الخطوة 1: حبل الله = الإسلام + القرآن الكريم", "الخطوة 2: الأمر بصيغة الجمع «جميعاً»", "الخطوة 3: التمسك الجماعي المطلوب", "النتيجة: وحدة الأمة قائمة على التمسك بالإسلام"], "feedback_q": "ماذا يعني أن التمسك بالإسلام فرض جماعي وكفائي؟", "feedback_a": "أي أن الأمة يجب أن تقوم به بحيث لا يخلو منها زمان ولا مكان. فإن قام به البعض سقط الإثم عن الباقين في فرض الكفاية، لكن في الأصل يجب على كل فرد أن يتمسك به في نفسه. أما الأمر الجماعي فيشمل الدعوة إليه والدفاع عنه."}, {"id": 10, "topic": "التمسك بالإسلام", "difficulty": "صعب", "location": "ص9، فقرة1", "question": "ما دلالة ورود لفظ ﴿جَمِيعًا﴾ و﴿وَلَا تَفَرَّقُوا﴾ في الآية الكريمة 103؟", "options": [{"text": "لا دلالة خاصة، مجرد زيادة لفظية", "correct": false}, {"text": "التأكيد على أن التمسك بالإسلام مسؤولية كل فرد، مع الأمر الجماعي بنبذ الفرقة", "correct": true}, {"text": "الإسلام فردي لا جماعي", "correct": false}, {"text": "النهي عن الفرقة خاص بالصحابة", "correct": false}], "rule": "﴿جَمِيعًا﴾: مسؤولية كل فرد في التمسك. ﴿وَلَا تَفَرَّقُوا﴾: نهي جماعي عن الفرقة. فالآية تجمع بين الفرد والجماعة.", "teacher": "يا طالب العلم، تأمل دقة القرآن: «جميعاً» تفيد أن التمسك فرض على كل فرد، لا أن يقوم به بعض ويتركه البعض. و«لا تفرقوا» نهي للأمة كلها عن التفرق في الدين. فالآية جمعت بين المسؤولية الفردية والجماعية. وفي هذا ردّ على من يرى أن التمسك بالدين شأن خاص؛ بل هو شأن الأمة كلها، فرداً فرداً، ومجتمعاً متكاملاً.", "chalkboard": ["الخطوة 1: ﴿جَمِيعًا﴾: الخطاب لكل فرد في الأمة", "الخطوة 2: ﴿وَلَا تَفَرَّقُوا﴾: نهي جماعي عن الفرقة", "الخطوة 3: التكامل بين الفرد والجماعة", "النتيجة: التمسك فردي والوحدة جماعية"], "feedback_q": "ما الفرق بين التمسك الفردي بالإسلام والتمسك الجماعي به؟", "feedback_a": "الفردي: التزام الشخص بالأحكام في نفسه (الصلاة، الصدق، الأمانة). الجماعي: تعاون الأمة على التمسك ككل (الجهاد، الأمر بالمعروف، الدعوة، إقامة المؤسسات الإسلامية، الوحدة في المواقف). والآية تدعو للأمرين معاً."}, {"id": 11, "topic": "التمسك بالإسلام", "difficulty": "متوسط", "location": "ص9، فقرة1", "question": "لماذا عبَّر القرآن عن الإسلام بـ«العصمة» في قوله ﴿وَاعْتَصِمُوا﴾؟", "options": [{"text": "لأن الإسلام يحفظ الأمة من الأخطار والفتن", "correct": true}, {"text": "لأن الإسلام عصبة قَبَلية", "correct": false}, {"text": "لأن العصمة تعني العذر", "correct": false}, {"text": "لا علاقة بين اللفظين", "correct": false}], "rule": "الإسلام عصمة الأمة: يحفظها من الانحرام في العقيدة، والتفسخ في الأخلاق، والانقسام في الصف. فالتمسك به عصمة.", "teacher": "عزيزي الطالب، العصمة في اللغة هي المنع. والاعتصام بحبل الله يعني التمسك بالإسلام بحيث يمنع المسلم من الوقوع في المهالك. فالإسلام يعصم العقل من الخرافات، والقلب من الشرك، والجوارح من المعاصي، والمجتمع من التفرق، والأمة من الذل. فلذلك عبَّر القرآن بهذا اللفظ العميق «واعتصموا».", "chalkboard": ["الخطوة 1: العصمة = المنع والحفظ", "الخطوة 2: الإسلام يمنع من: الشرك، المعاصي، التفرق", "الخطوة 3: الاعتصام به حفظ دائم", "النتيجة: الإسلام عصمة من كل خطر"], "feedback_q": "اذكر ثلاثة أخطار يحمي الإسلام الأمة منها.", "feedback_a": "1) خطر الانحرام في العقيدة والوقوع في الشرك. 2) خطر التفرق والنزاع المذهبي والقبلي. 3) خطر الذل والاستعمار الثقافي والعسكري. 4) خطر الانحلال الأخلاقي وانهيار القيم."}, {"id": 12, "topic": "التمسك بالإسلام", "difficulty": "صعب", "location": "ص9، فقرة2", "question": "ما المقصود بـ«نعمة الأخوة» في قوله تعالى ﴿وَاذْكُرُوا نِعْمَتَ اللَّهِ عَلَيْكُمْ إِذْ كُنْتُمْ أَعْدَاءً فَأَلَّفَ بَيْنَ قُلُوبِكُمْ﴾؟", "options": [{"text": "نعمة المال والبنين", "correct": false}, {"text": "نعمة الأخوة الإيمانية بعد العداوة الجاهلية", "correct": true}, {"text": "نعمة الأمن في المدينة فقط", "correct": false}, {"text": "نعمة الفتوحات", "correct": false}], "rule": "نعمة الأخوة الإيمانية: أعظم نعم الله على الأمة بعد الإيمان، إذ جمعت القلوب بعد العداوة، فكانت قوة للأمة.", "teacher": "الطالب العزيز، تأمل هذه النعمة العظيمة. الأوس والخزرج كانوا يتناحرون في الجاهلية سنوات طويلة، يقتتلون في حروب كارثية كحرب بعاث. فلما جاء الإسلام ألَّف الله بين قلوبهم فصاروا إخوة متحابين، يتوارثون ويتناصرون. هذه النعمة تحتاج إلى شكر، وشكرها بأن نحافظ على الأخوة ولا نضيعها بالفتن والنزاعات.", "chalkboard": ["الخطوة 1: قبل الإسلام: عداوة بين الأوس والخزرج", "الخطوة 2: نعمة الإسلام: تأليف القلوب والأخوة", "الخطوة 3: شكر النعمة: الحفاظ على الأخوة", "النتيجة: الأخوة نعمة تحتاج شكراً"], "feedback_q": "ما علاقة نعمة الأخوة بمفهوم «وحدة الأمة»؟", "feedback_a": "علاقة سبب ونتيجة: فالأخوة بين المؤمنين تثمر وحدة في الصف، ووحدة الصف تقوي الأمة. وضياع الأخوة يثمر تفرقاً وضعفاً. فلذلك أمر الله بذكر هذه النعمة لشكرها والحفاظ عليها."}, {"id": 13, "topic": "التمسك بالإسلام", "difficulty": "متوسط", "location": "ص9، فقرة2", "question": "ما الذي أنقذ الله به المسلمين من النار في قوله ﴿كُنْتُمْ عَلَى شَفَا حُفْرَةٍ مِنَ النَّارِ فَأَنْقَذَكُمْ مِنْهَا﴾؟", "options": [{"text": "الإيمان بالإسلام بعد الكفر والعداوة", "correct": true}, {"text": "المال الكثير", "correct": false}, {"text": "القوة العسكرية", "correct": false}, {"text": "العلم الدنيوي", "correct": false}], "rule": "الإسلام نجاة من نار الدنيا (الفتن والعداوات) ونار الآخرة (العذاب). ومن لم يدخل الإسلام فهو على شفا حفرة من النار.", "teacher": "يا بني، شفا الحفرة هو حافتها. والمشركون كانوا على حافة النار بكفرهم وعداوتهم وحروبهم، فأنقذهم الله بالإسلام. وهذه النعمة تشمل نار الدنيا (الفتن، الحروب، العداوات) ونار الآخرة (العذاب الأبدي). فعلينا أن نشكر هذه النعمة بالتمسك بالإسلام، وأن ندعو غير المسلمين إليه لينجوا هم أيضاً.", "chalkboard": ["الخطوة 1: شفا الحفرة = حافة النار", "الخطوة 2: الكفر والعداوة سبب قرب النار", "الخطوة 3: الإسلام أنجى من النار (دنيا وآخرة)", "النتيجة: الإسلام نجاة عاجلة وآجلة"], "feedback_q": "كيف نُشكر نعمة الإسلام عملياً في حياتنا اليومية؟", "feedback_a": "1) التزام أحكام الإسلام في السر والعلن. 2) الدعوة إلى الإسلام بالحكمة والموعظة الحسنة. 3) الذكر والشكر باللسان والقلب. 4) نشر قيم الإسلام (العدل، الرحمة، الأخوة). 5) الحفاظ على وحدة الأمة."}, {"id": 14, "topic": "التمسك بالإسلام", "difficulty": "صعب", "location": "ص9، فقرة2", "question": "ما العلاقة بين نعمة الأخوة ونعمة الإنجاء من النار في الآية الكريمة؟", "options": [{"text": "لا علاقة بينهما", "correct": false}, {"text": "الأخوة نعمة تستلزمها نعمة النجاة؛ فالأخوة تحفظ الأمة من النار", "correct": true}, {"text": "النجاة من النار مستقلة عن الأخوة", "correct": false}, {"text": "الأخوة نعمة مؤقتة", "correct": false}], "rule": "النعمتان متلازمتان: نجاة الأمة من النار تستلزم اجتماع قلوبها بالأخوة، فمتى تفرقت عادت إلى حافة الحفرة.", "teacher": "سؤال عميق يا طالبنا. تأمل: الله ذكر النعمتيين متتاليتين: نعمة الأخوة (إذ كنتم أعداء فألف بين قلوبكم) ثم نعمة النجاة (كنتم على شفا حفرة من النار فأنقذكم). هذا الترتيب يدل على أن النعمتين متلازمتين: فالأخوة سبب للنجاة من النار، والتفرق سبب للوقوع فيها. فمتى تفرقت الأمة عادت إلى حافة الحفرة، كما نشاهد في تاريخ الأمة حين ضعفت وتفرقت.", "chalkboard": ["الخطوة 1: النعمة الأولى: الأخوة", "الخطوة 2: النعمة الثانية: النجاة من النار", "الخطوة 3: التلازم: الأخوة سبب النجاة", "النتيجة: ضياع الأخوة يعيد الأمة إلى حافة الحفرة"], "feedback_q": "اذكر مثالاً تاريخياً يثبت أن التفرق أعاد الأمة إلى حافة الحفرة.", "feedback_a": "1) سقوط الأندلس بعد تفرق ملوك الطوائف. 2) سقوط بغداد على يد التتار بسبب الخلاف بين الخليفة وأمراء الأطراف. 3) احتلال العالم الإسلامي في القرن التاسع عشر بسبب تفرق دوله. 4) ضعف الأمة المعاصر بسبب التشرذم."}, {"id": 15, "topic": "التمسك بالإسلام", "difficulty": "متوسط", "location": "ص9، فقرة3", "question": "أيٌّ من الآتي يُعدُّ من صور التمسك بالإسلام في واقع الشباب المعاصر؟", "options": [{"text": "متابعة الموضات الغربية دون تمييز", "correct": false}, {"text": "التمسك بالهوية الإسلامية واحترام القيم واجتناب ما ينافيها", "correct": true}, {"text": "الانعزال عن المجتمع", "correct": false}, {"text": "تقليد المشاهير في كل شيء", "correct": false}], "rule": "التمسك بالإسلام = الحفاظ على الهوية + احترام القيم + اجتناب ما ينافيها، دون انعزال عن المجتمع أو تقليد أعمى.", "teacher": "عزيزي الطالب، التمسك بالإسلام ليس انعزالاً عن العالم، بل هو الاندماج الإيجابي مع الحفاظ على هويتك. فتأخذ من العلوم النافعة، وتتعامل مع الناس بحسن خلق، ولكنك لا تقلد فيما يخالف دينك. فالإسلام دين وسط: لا انعزال ولا ذوبان. احرص على أن تكون مسلماً معتزاً بدينه، منتجاً في مجتمعه، نافعاً لأمته.", "chalkboard": ["الخطوة 1: التمسك = الحفاظ على الهوية", "الخطوة 2: احترام القيم الإسلامية في كل تصرف", "الخطوة 3: اجتناب ما ينافي الإسلام (لا انعزال، لا ذوبان)", "النتيجة: وسطية الإسلام بين الانعزال والذوبان"], "feedback_q": "ما الفرق بين «الانفتاح الواعي» و«الذوبان الثقافي»؟", "feedback_a": "الانفتاح الواعي: الأخذ من الثقافات الأخرى ما ينفع مع الحفاظ على الهوية الإسلامية. الذوبان الثقافي: تقليد الآخرين بلا تمييز وفقدان الهوية. الأول مطلوب، والثاني مرفوض. والمعيار: ما يوافق الإسلام نقبل، وما يخالفه نرفض."}, {"id": 16, "topic": "التمسك بالإسلام", "difficulty": "صعب", "location": "ص9، فقرة3", "question": "كيف نفهم الجمع بين ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ﴾ و﴿وَلَا تَفَرَّقُوا﴾ في ضوء أحوال الأمة المعاصرة؟", "options": [{"text": "الآيتان خاصتان بالصحابة", "correct": false}, {"text": "الأمة اليوم مدعوة للتمسك بالإسلام والوحدة ونبذ التفرق المذهبي والقومي", "correct": true}, {"text": "التفرق مطلوب اليوم", "correct": false}, {"text": "التمسك بالإسلام فردي فقط", "correct": false}], "rule": "الآية عامة لكل زمان: الأمة اليوم مدعوة للتمسك بالإسلام والوحدة، ونبذ التفرق المذهبي والقومي والسياسي.", "teacher": "يا بني، الآيات القرآنية عامة لكل زمان ومكان. والأمة اليوم تعاني من تفرق مذهبي (سنة-شيعة)، وقومي (عرب-عجم)، وسياسي (دول متصارعة). وهذا التفرق هو سبب ضعفها واستغلال أعدائها لها. والحل في قوله تعالى: «واعتصموا بحبل الله جميعاً ولا تفرقوا». فالتمسك بالإسلام جمعاً، ونبذ كل أسباب التفرق، هو طريق النهضة.", "chalkboard": ["الخطوة 1: الآيات القرآنية عامة لكل زمان", "الخطوة 2: الأمة اليوم متفرقة مذهبياً وقومياً وسياسياً", "الخطوة 3: الحل: التمسك بالإسلام + نبذ التفرق", "النتيجة: طريق النهضة بالوحدة على الإسلام"], "feedback_q": "ما الخطوات العملية لتحقيق وحدة المسلمين اليوم؟", "feedback_a": "1) التركيز على المشترك من العقيدة والأحكام. 2) الحوار البنّاء بين المذاهب. 3) التعاون في المشاريع الثقافية والاقتصادية. 4) موقف موحد في القضايا الكبرى (فلسطين، القدس). 5) تبادل المؤسسات العلمية والدعوية. 6) تجريم الفتن الطائفية إعلامياً."}, {"id": 17, "topic": "التمسك بالإسلام", "difficulty": "صعب", "location": "ص9، فقرة4", "question": "ما الحكمة من تذكير المسلمين بنعمة الإنجاء من النار بعد الأمر بالاعتصام؟", "options": [{"text": "لإشعارهم بالفضل فيستمرّوا في التمسك", "correct": true}, {"text": "لإخافتهم فقط", "correct": false}, {"text": "لتعييرهم بكفرهم السابق", "correct": false}, {"text": "لا حكمة خاصة", "correct": false}], "rule": "تذكير النعم يحفز على شكرها بالتمسك، فمن عرف قدر النعمة حرص على بقائها وازداد التزاماً.", "teacher": "يا طالبنا الحبيب، الله يذكِّر المسلمين بنعمته عليهم ليدفعهم إلى شكرها. وشكر النعمة يكون بالتمسك بها والازدياد منها. فإذا تذكرت أن الله أنقذك من الكفر والنار، فإنك تزداد تمسكاً بالإسلام لا العكس. هذا أسلوب قرآني بديع: التذكير بالنعم لتحفيز الشكر، والتحذير من نقم الأمم السابقة لاجتناب أسبابها.", "chalkboard": ["الخطوة 1: التذكير بالنعمة يحفز الشكر", "الخطوة 2: شكر النعمة = التمسك بها", "الخطوة 3: الازدياد من النعمة بالطاعة", "النتيجة: التذكير بالنعم محرك للعمل"], "feedback_q": "ما الفرق بين التذكير بالنعم والتذكير بالنقم في الأسلوب القرآني؟", "feedback_a": "التذكير بالنعم: يحفز الشكر والازدياد من الطاعة (إيجابي). التذكير بالنقم: يحذر من المعصية وأسباب العذاب (تحذيري). وكلاهما أسلوب تربوي، الأول يحبب في الطاعة، والثاني يبغِّض المعصية. والقرآن يستخدمهما معاً للتوازن."}, {"id": 18, "topic": "التمسك بالإسلام", "difficulty": "متوسط", "location": "ص9، فقرة4", "question": "ما العلاقة بين وحدة الأمة وتمسكها بالإسلام؟", "options": [{"text": "لا علاقة بينهما", "correct": false}, {"text": "التمسك بالإسلام أساس الوحدة، فالإسلام يجمع القلوب على الحق", "correct": true}, {"text": "الوحدة شرط للتمسك", "correct": false}, {"text": "التفرق لا يؤثر في التمسك", "correct": false}], "rule": "التمسك بالإسلام سبب الوحدة، فالإسلام يجمع القلوب على عقيدة واحدة وشريعة واحدة. والتفرق علامة ضعف التمسك.", "teacher": "الطالب العزيز، الإسلام هو الرابطة الأقوى بين المسلمين، أقوى من رابطة الدم أو القومية أو الوطن. فالمسلمون يجمعهم كتاب واحد (القرآن)، وقبلية واحدة (الكعبة)، ونبي واحد (محمد صلى الله عليه وسلم)، وإله واحد (الله). فمتى تمسكوا بهذه الروابط توحدوا، ومتى تركوها تفرقوا على روابط أخرى أضعف. فالوحدة الحقيقية رهن بالتمسك بالإسلام.", "chalkboard": ["الخطوة 1: الإسلام يجمع المسلمين على عقيدة وشريعة", "الخطوة 2: التمسك بالإسلام = وحدة القلوب", "الخطوة 3: ترك الإسلام = تفرق على روابط أضعف", "النتيجة: التمسك بالإسلام أساس الوحدة الحقيقية"], "feedback_q": "ما الروابط الأخرى التي تُسمى روابط في الإسلام؟ ولماذا الإسلام أقواها؟", "feedback_a": "الروابط: النسب، القومية، الوطن، اللغة، المصلحة. والإسلام أقواها لأنه: 1) رباط عقدي يجمع القلوب لا المصالح. 2) دائم لا ينقطع بالموت. 3) شامل لكل مجالات الحياة. 4) يجمع البشر كلهم لا فئة واحدة. 5) رباني لا بشري."}, {"id": 19, "topic": "الدعوة إلى الخير", "difficulty": "متوسط", "location": "ص9، فقرة5", "question": "ما معنى «الأمر بالمعروف والنهي عن المنكر» في قوله ﴿وَلْتَكُنْ مِنْكُمْ أُمَّةٌ يَدْعُونَ إِلَى الْخَيْرِ﴾؟", "options": [{"text": "فرض عين على كل فرد", "correct": false}, {"text": "فرض كفاية على الأمة أن تقوم به طائفة منها", "correct": true}, {"text": "بدعة لا أصل لها", "correct": false}, {"text": "خاص بالعلماء فقط", "correct": false}], "rule": "الأمر بالمعروف والنهي عن المنكر فرض كفاية: إذا قام به البعض سقط الإثم عن الباقين، وإن لم يقم به أحد أثم الجميع.", "teacher": "عزيزي الطالب، تأمل الآية: «ولتكن منكم أمة»، فلفظ «من» يفيد التبعيض، أي طائفة من الأمة لا كل الأمة. فالأمر بالمعروف فرض كفاية: يكفي أن يقوم به بعض الناس ممن تتوفر فيهم الشروط. أما لو تركه الجميع فيأثمون جميعاً. وفي هذا توازن بين مسؤولية الفرد والجماعة، وبين التخصص وعموم المسؤولية.", "chalkboard": ["الخطوة 1: «منكم» تفيد التبعيض (طائفة لا كل الأمة)", "الخطوة 2: حكم الأمر بالمعروف: فرض كفاية", "الخطوة 3: إذا قام به البعض سقط عن الباقين", "النتيجة: توازن بين المسؤولية الفردية والجماعية"], "feedback_q": "متى يصبح الأمر بالمعروف فرض عين؟", "feedback_a": "في ثلاث حالات: 1) إذا رأى الإنسان منكراً يستطيع تغييره ولم يوجد غيره. 2) إذا كان الإنسان في موضع خاص كولي الأمر في بيته. 3) إذا تركه الناس جميعاً فيجب على القادر أن يقوم به. وعندها يكون كل بحسب استطاعته."}, {"id": 20, "topic": "الدعوة إلى الخير", "difficulty": "صعب", "location": "ص9، فقرة5", "question": "ما الشروط الواجب توافرها فيمن يقوم بمهمة الأمر بالمعروف والنهي عن المنكر؟", "options": [{"text": "الغنى والجاه", "correct": false}, {"text": "العلم، والحكمة، والمهارة في إيصال الرسالة", "correct": true}, {"text": "كبر السن فقط", "correct": false}, {"text": "الانتساب إلى قبيلة معروفة", "correct": false}], "rule": "شروط الآمر بالمعروف: العلم بالمعروف والمنكر، والحكمة في الأسلوب، والمهارة في الإيصال، والقدوة الحسنة.", "teacher": "يا بني، الأمر بالمعروف ليس فوضى، بل يحتاج شروطاً: 1) العلم: فلا يأمر بشيء وهو جاهل به، فقد ينهى عن حلال أو يأمر ببدعة. 2) الحكمة: الأسلوب اللين لا الشدة، قال تعالى: «ادع إلى سبيل ربك بالحكمة». 3) المهارة: معرفة الوقت المناسب والأسلوب المناسب. 4) القدوة: أن يكون فاعلاً لما يأمر به، تاركاً لما ينهى عنه. فمن فقد هذه الشروط يفسد أكثر مما يصلح.", "chalkboard": ["الخطوة 1: الشرط الأول: العلم بالحكم الشرعي", "الخطوة 2: الشرط الثاني: الحكمة في الأسلوب", "الخطوة 3: الشرط الثالث: المهارة في الإيصال", "الخطوة 4: الشرط الرابع: القدوة الحسنة"], "feedback_q": "ما حكم من يأمر بالمعروف ولا يفعله؟", "feedback_a": "هو آثم، وفعله كبيرة من الكبائر، وقد توعَّده الله بقوله: «أَتَأْمُرُونَ النَّاسَ بِالْبِرِّ وَتَنْسَوْنَ أَنْفُسَكُمْ». وقال النبي صلى الله عليه وسلم: «يؤتى بالرجل يوم القيامة فيلقى في النار فتندلق أقتابه في النار فيطوفون كما يطوف الحمار بالرحى فيجتمعون إليه فيقولون: يا فلان ما شأنك؟ ألم تكن تأمر بالمعروف وتنهى عن المنكر؟ فيقول: بلى، كنت آمركم بالمعروف ولا آتيه، وأنهاكم عن المنكر وآتيه»."}, {"id": 21, "topic": "الدعوة إلى الخير", "difficulty": "متوسط", "location": "ص9، فقرة5", "question": "ما المقصود بـ«المعروف» و«المنكر» لغةً وشرعاً؟", "options": [{"text": "المعروف: ما تستحسنه العقول السليمة شرعاً، والمنكر: ما تستقبحه", "correct": true}, {"text": "المعروف: المال، والمنكر: الفقر", "correct": false}, {"text": "المعروف: الكلام الحسن، والمنكر: الصمت", "correct": false}, {"text": "المعروف: الصلاة، والمنكر: الصيام", "correct": false}], "rule": "المعروف: كل ما أمر به الشرع من قول أو فعل، واستحسنه العقل السليم. والمنكر: كل ما نهى عنه الشرع، واستقبحه العقل السليم.", "teacher": "الطالب الحبيب، المعروف سمي بذلك لأن العقول السليمة تعرفه وتستحسنه، وهو ما أمر به الشرع. والمنكر سمي بذلك لأن العقول السليمة تنكره وتستقبحه، وهو ما نهى عنه الشرع. فالمعيار هو الشرع، لكن العقل السليم يوافق الشرع. ومن هنا نفهم أن الإسلام دين الفطرة، فما يحبه الله يحبه العقل السليم، وما يبغضه الله يبغضه العقل السليم.", "chalkboard": ["الخطوة 1: المعروف: ما أمر به الشرع + استحسنه العقل", "الخطوة 2: المنكر: ما نهى عنه الشرع + استقبحه العقل", "الخطوة 3: المعيار: الشرع + العقل السليم", "النتيجة: الإسلام دين الفطرة"], "feedback_q": "هل العقل وحده كافٍ لمعرفة المعروف والمنكر؟ ولماذا؟", "feedback_a": "لا، العقل وحده لا يكفي، فقد يختلف العقول وتتأثر بالبيئة. فالشرع هو المعيار الأعلى. فمثلاً شرب الخمر قد يستحسنه بعض العقول الفاسدة، لكن الشرع حرمه. فالمعيار هو الشرع، والعقل السليم يوافقه. أما العقل المريض فيخالفه."}, {"id": 22, "topic": "الدعوة إلى الخير", "difficulty": "صعب", "location": "ص9، فقرة6", "question": "لماذا جاء الخطاب في الآية ﴿وَلْتَكُنْ مِنْكُمْ أُمَّةٌ﴾ بصيغة الجمع وليس الفرد؟", "options": [{"text": "لأن الدعوة مهمة جماعية تتطلب تكاتف فريق متخصص", "correct": true}, {"text": "لأن الفرد غير مخاطب", "correct": false}, {"text": "لأن الجمع للتعظيم فقط", "correct": false}, {"text": "لا حكمة خاصة", "correct": false}], "rule": "الدعوة إلى الخير مهمة جماعية: تتطلب تكاتف علماء، ودعاة، ومربين، وإعلاميين، وحكام، كل بحسب اختصاصه.", "teacher": "يا طالبنا، الدعوة إلى الخير ليست مهمة فرد، بل مهمة فريق. فلا يستطيع فرد واحد أن يقوم بكل جوانب الدعوة: العلم، والخطابة، والإعلام، والتربية، والحكم، والإصلاح الاجتماعي. فلذلك جاء الأمر بصيغة الجمع «لتكن منكم أمة»، أي جماعة منظمة تتكاتف. ومن هنا نفهم أهمية المؤسسات الدعوية، والجمعيات الخيرية، والمدارس الإسلامية، وكل جهة تقوم بجزء من هذا الواجب.", "chalkboard": ["الخطوة 1: الدعوة مهمة متكاملة الجوانب", "الخطوة 2: لا يستطيع فرد القيام بها وحده", "الخطوة 3: الجمع يفيد التكاتف والتخصص", "النتيجة: وجوب المؤسسات الدعوية"], "feedback_q": "اذكر ثلاث مؤسسات في الأمة تقوم بمهمة الدعوة إلى الخير.", "feedback_a": "1) المدارس والجامعات الإسلامية (تعليم). 2) المساجد والمراكز الدعوية (خطابة ودروس). 3) الإعلام الإسلامي (قنوات، مواقع، تطبيقات). 4) الجمعيات الخيرية (إغاثة ورعاية). 5) المؤسسات التشريعية والقضائية (حكم بالشرع)."}, {"id": 23, "topic": "الدعوة إلى الخير", "difficulty": "متوسط", "location": "ص9، فقرة6", "question": "ما الذي يحققه قيام الأمة بالأمر بالمعروف والنهي عن المنكر؟", "options": [{"text": "فوز الدنيا والنجاة في الآخرة", "correct": true}, {"text": "ضعف الأمة", "correct": false}, {"text": "كثرة المشاكل", "correct": false}, {"text": "لا فائدة ترجى", "correct": false}], "rule": "الأمر بالمعروف والنهي عن المنكر طريق فوز الدنيا (صلاح المجتمع) ونجاة الآخرة (رضا الله والجنة).", "teacher": "عزيزي الطالب، قيام الأمة بالأمر بالمعروف والنهي عن المنكر يحقق نتيجتين عظيمتين: 1) في الدنيا: صلاح المجتمع، انتشار العدل، قلة الجريمة، الأمن، الرخاء. 2) في الآخرة: رضا الله، ودخول الجنة، والنجاة من النار. ولذلك قال الله في الآية التالية: «وأولئك هم المفلحون»، أي الفائزون. فالأمر بالمعروف استثمار رابح في الدارين.", "chalkboard": ["الخطوة 1: الفائدة الدنيوية: صلاح المجتمع والأمن", "الخطوة 2: الفائدة الأخروية: رضا الله والجنة", "الخطوة 3: النتيجة: ﴿وَأُولَئِكَ هُمُ الْمُفْلِحُونَ﴾", "النتيجة: استثمار رابح في الدارين"], "feedback_q": "ما عاقبة ترك الأمة للأمر بالمعروف والنهي عن المنكر؟", "feedback_a": "1) انتشار المنكرات واستفحالها. 2) حلول العقوبة الإلهية: «لُعِنَ الَّذِينَ كَفَرُوا مِنْ بَنِي إِسْرَائِيلَ عَلَى لِسَانِ دَاوُودَ وَعِيسَى ابْنِ مَرْيَمَ ذَلِكَ بِمَا عَصَوْا وَكَانُوا يَعْتَدُونَ * كَانُوا لَا يَتَنَاهَوْنَ عَنْ مُنْكَرٍ فَعَلُوهُ». 3) استجابة الدعاء لا تستجاب. 4) ظهور الفساد في البر والبحر. 5) ضعف الأمة وذلها."}, {"id": 24, "topic": "الدعوة إلى الخير", "difficulty": "صعب", "location": "ص9، فقرة6", "question": "ما المقصود بـ«الدعوة بالحكمة»، وكيف نطبقها في تعاملنا مع مجتمعات غير مسلمة؟", "options": [{"text": "الدعوة بالقوة والشدة", "correct": false}, {"text": "الأسلوب اللين، والمعرفة بالواقع، واختيار الوقت والأسلوب المناسب", "correct": true}, {"text": "السكوت وعدم الدعوة", "correct": false}, {"text": "الدعوة بالمال فقط", "correct": false}], "rule": "الحكمة: وضع كل شيء في موضعه، بأسلوب لين، ووقت مناسب، ومعرفة بالواقع والمخاطب، وقدوة حسنة.", "teacher": "يا بني، الحكمة في الدعوة فن راقٍ. تأمل قول الله لموسى وهارون حين بعثهما إلى فرعون: «فقولا له قولاً ليناً لعله يتذكر أو يخشى». فإذا كان هذا في حق فرعون، فكيف بغيره؟! والحكمة تشمل: 1) الأسلوب اللين لا الشدة. 2) معرفة واقع المخاطب وعقليته. 3) اختيار الوقت المناسب. 4) البدء بالأهم. 5) القدوة العملية قبل الكلام. فهذه قواعد الداعية الناجح.", "chalkboard": ["الخطوة 1: الأسلوب اللين: ﴿فَقُولَا لَهُ قَوْلًا لَيِّنًا﴾", "الخطوة 2: معرفة الواقع والعقلية", "الخطوة 3: اختيار الوقت والموضع المناسب", "الخطوة 4: القدوة الحسنة قبل القول"], "feedback_q": "اذكر مثالاً عملياً لتطبيق الحكمة في الدعوة مع زميل غير ملتزم.", "feedback_a": "1) تكوين صداقة صادقة أولاً. 2) الدعوة بالقدوة (الالتزام بالصلاة، الصدق، الأمانة). 3) اختيار الموقف المناسب للنصح (ليس أمام الناس). 4) البدء بالأهم (الصلاة مثلاً). 5) استخدام الكتب والشروحات المناسبة. 6) الصبر على الإعراض. 7) الدعاء له بالهداية."}, {"id": 25, "topic": "الدعوة إلى الخير", "difficulty": "متوسط", "location": "ص9، فقرة7", "question": "ما الحكم الشرعي للدعوة إلى الإسلام؟", "options": [{"text": "مكروهة", "correct": false}, {"text": "فرض كفاية على الأمة القادرة", "correct": true}, {"text": "بدعة", "correct": false}, {"text": "خاص بالأنبياء", "correct": false}], "rule": "الدعوة إلى الإسلام فرض كفاية على الأمة القادرة، وقد تتعين في حق من يقدر ولا يوجد غيره.", "teacher": "عزيزي الطالب، الدعوة إلى الإسلام فرض كفاية على الأمة: إذا قام بها البعض سقط الإثم عن الباقين، وإن لم يقم بها أحد أثموا جميعاً. وقد تتعين في حق من يعرف الإسلام ولا يوجد من يبلغه غيره. والدعوة وسيلة لإخراج الناس من الظلام إلى النور، ومن النار إلى الجنة. فأي فضل أعظم من أن تكون سبباً في هداية إنسان؟!", "chalkboard": ["الخطوة 1: الأصل: فرض كفاية على الأمة", "الخطوة 2: إذا قام به البعض سقط عن الباقين", "الخطوة 3: يتعين في حق القادر الفريد", "النتيجة: الدعوة شأن الأمة كلها"], "feedback_q": "ما الوسائل المعاصرة للدعوة إلى الإسلام؟", "feedback_a": "1) الإنترنت والمواقع الإسلامية. 2) القنوات الفضائية. 3) تطبيقات الهواتف. 4) الكتب والمطويات. 5) المراكز الإسلامية في الخارج. 6) القدوة الحسنة في المعاملات. 7) المؤتمرات والحوار. 8) الإغاثة الإنسانية المرتبطة بالدعوة."}, {"id": 26, "topic": "الدعوة إلى الخير", "difficulty": "صعب", "location": "ص9، فقرة7", "question": "كيف نوفق بين الدعوة بالحكمة واللين من جهة، والثبات على الحق من جهة أخرى؟", "options": [{"text": "بالتساهل في الثوابت", "correct": false}, {"text": "اللين في الأسلوب لا في المبدأ، فالحكمة لينة والمبدأ ثابت", "correct": true}, {"text": "بالتنازل عن بعض الإسلام", "correct": false}, {"text": "بترك الدعوة", "correct": false}], "rule": "الحكمة: لين في الأسلوب + ثبات في المبدأ. فالداعية يلين في كلامه ويصر على عقيدته وأحكامه.", "teacher": "سؤال دقيق يا بني. بعض الناس يظنون أن اللين في الدعوة يعني التنازل عن بعض الدين، وهذا خطأ. الصواب: اللين في الأسلوب لا في المبدأ. فأنت تتعامل بأرق أسلوب، وألطف كلمة، لكنك لا تتنازل عن حكم واحد من الإسلام. تأمل قول النبي صلى الله عليه وسلم لقريش: «والله يا عم لو وضعوا الشمس في يميني والقمر في يساري على أن أترك هذا الأمر ما تركته». هذا هو الثبات، لكن بأسلوب هادئ واثق.", "chalkboard": ["الخطوة 1: اللين في الأسلوب: الكلمة الطيبة، المعاملة الحسنة", "الخطوة 2: الثبات في المبدأ: لا تنازل عن حكم شرعي", "الخطوة 3: المثال النبوي: ثبات في وجه الإغراء والتهديد", "النتيجة: حكمة بلا تفريط، ولين بلا تنازل"], "feedback_q": "ما الفرق بين «التيسير في الدعوة» و«التنازل في الدعوة»؟", "feedback_a": "التيسير: تسهيل الفهم والتطبيق على المبتدئ، تدريجياً، مع التزام بالأحكام (كما سهل النبي صلى الله عليه وسلم على معاذ في اليمن). التنازل: ترك بعض الأحكام إرضاءً للناس (مرفوض). الأول مطلوب، والثاني مرفوض. فالتيسير سنة، والتنازل بدعة."}, {"id": 27, "topic": "الاعتبار من الأمم السابقة", "difficulty": "متوسط", "location": "ص9، فقرة8", "question": "ما السبب الرئيسي لضعف الأمم السابقة وضياعها كما ورد في الآية 105؟", "options": [{"text": "الفقر", "correct": false}, {"text": "الاختلاف والتنازع بعد وضوح الحق", "correct": true}, {"text": "قلة العدد", "correct": false}, {"text": "الجهل بالعلوم الدنيوية", "correct": false}], "rule": "الاختلاف بعد وضوح الحق هو سبب هلاك الأمم السابقة، فمن اختلف بعد البيان استحق العذاب في الدنيا والآخرة.", "teacher": "الطالب الحبيب، تأمل قوله تعالى: «ولا تكونوا كالذين تفرقوا واختلفوا من بعد ما جاءهم البينات». الله يحذر المسلمين من أن يسلكوا مسلك بني إسرائيل الذين تفرقوا بعدما جاءهم الحق الواضح. فالتفرق ليس عيباً صغيراً، بل هو سبب هلاك الأمم. فاليهود تفرقوا إلى فرق، والنصارى تفرقوا إلى ملل، فضيعوا دينهم وضعفوا في الدنيا.", "chalkboard": ["الخطوة 1: الأمم السابقة (بنو إسرائيل) جاءهم البيان", "الخطوة 2: تفرقوا واختلفوا بعد البيان", "الخطوة 3: النتيجة: ضعف دنيوي وعذاب أخروي", "النتيجة: التحذير من سلوك طريقهم"], "feedback_q": "اذكر مثالين تاريخيين لأمم سابقة ضاعت بسبب التفرق.", "feedback_a": "1) بنا إسرائيل: تفرقوا إلى 71 فرقة بعد موسى، فعاقبهم الله بالذل والشتات. 2) النصارى: تفرقوا إلى ملل ونحل بعد عيسى، فحرفوا دينهم. 3) الأندلس: تفرق المسلمون فيها إلى ملوك الطوائف فسقطت. 4) الدولة العباسية: تفرق أمراؤها فسقطت بيد التتار."}, {"id": 28, "topic": "الاعتبار من الأمم السابقة", "difficulty": "صعب", "location": "ص9، فقرة8", "question": "ما الفرق بين «الاختلاف المحمود» و«الاختلاف المذموم» في الإسلام؟", "options": [{"text": "كل اختلاف مذموم", "correct": false}, {"text": "المذموم: في العقائد والأصول بعد البيان. المحمود: في الفروع والاجتهاد", "correct": true}, {"text": "كل اختلاف محمود", "correct": false}, {"text": "لا فرق", "correct": false}], "rule": "الاختلاف المحمود: في فروع الفقه والاجتهاد حيث يسوغ فيه ذلك. المذموم: في العقائد والأصول بعد قيام الحجة.", "teacher": "يا بني، الإسلام يميز بين نوعين من الاختلاف: 1) المحمود: اختلاف التنوع في فروع الفقه، كاختلاف المذاهب في صفة الوضوء أو صلاة الوتر، وهذا رحمة. 2) المذموم: الاختلاف في العقائد والأصول بعد وضوح الحق، كاختلاف بني إسرائيل في توحيد الله بعدما جاءهم البيان. فالأول تنوع غني، والثاني تفرق مهلك. ومن الخطر خلط النوعين.", "chalkboard": ["الخطوة 1: الاختلاف المحمود: فروع فقهية، اجتهادية", "الخطوة 2: الاختلاف المذموم: عقائد وأصول بعد البيان", "الخطوة 3: الأول رحمة، الثاني مهلك", "النتيجة: التمييز بين النوعين ضرورة"], "feedback_q": "هل اختلاف المذاهب الفقهية الأربعة من الاختلاف المحمود؟ ولماذا؟", "feedback_a": "نعم، من المحمود، لأنه اختلاف اجتهادي في الفروع بعد الاتفاق على الأصول (العقيدة والقرآن والسنة). والأئمة الأربعة أجمعوا على الأصول واختلفوا في الفروع باجتهادهم، وكل مأجور. وهذا الاختلاف ثراء فقهي للأمة. والمذموم هو الطعن في الأصول أو تكفير المخالف في الاجتهاد."}, {"id": 29, "topic": "الاعتبار من الأمم السابقة", "difficulty": "متوسط", "location": "ص9، فقرة9", "question": "ما معنى «البينات» الواردة في قوله ﴿مِنْ بَعْدِ مَا جَاءَتْهُمُ الْبَيِّنَاتُ﴾؟", "options": [{"text": "الأمثال", "correct": false}, {"text": "البراهين والدلائل الواضحة على الحق", "correct": true}, {"text": "الأموال", "correct": false}, {"text": "القصص", "correct": false}], "rule": "البينات: البراهين الواضحة من آيات قرآنية، ومعجزات، وأدلة عقلية، وحجج شرعية، تقوم بها الحجة على الناس.", "teacher": "عزيزي الطالب، البينات جمع بينة، وهي الدليل الواضح. وتشمل: 1) الآيات القرآنية. 2) المعجزات التي جاء بها الأنبياء (كعصا موسى، وناقة صالح). 3) الأدلة العقلية على وجود الله ووحدانيته. 4) الحجج الشرعية في الأحكام. فالله أقام الحجة على الأمم بإرسال الرسل وإنزال الكتب، فمن اختلف بعد ذلك فلا عذر له.", "chalkboard": ["الخطوة 1: البينات جمع بينة = الدليل الواضح", "الخطوة 2: تشمل: آيات قرآنية، معجزات، أدلة عقلية، حجج شرعية", "الخطوة 3: إقامة الحجة على الناس", "النتيجة: لا عذر لمن اختلف بعد البيان"], "feedback_q": "ما أنواع البينات التي أقامها الله على الناس في عصرنا؟", "feedback_a": "1) القرآن الكريم بيان وإعجاز. 2) السنة النبوية الصحيحة. 3) الأدلة العقلية والعلمية (الكون، الفطرة). 4) الآثار التاريخية للأمم السابقة. 5) شهادة التاريخ للإسلام. 6) القدوة الحسنة في الصالحين. فالحجة قائمة على الجميع."}, {"id": 30, "topic": "الاعتبار من الأمم السابقة", "difficulty": "صعب", "location": "ص9، فقرة9", "question": "ما العذاب المترتب على الاختلاف بعد البيان في الدنيا والآخرة؟", "options": [{"text": "عذاب الدنيا فقط", "correct": false}, {"text": "عذاب عظيم في الدنيا (الذل، التفرق) وفي الآخرة (النار)", "correct": true}, {"text": "لا عذاب", "correct": false}, {"text": "عذاب الآخرة فقط", "correct": false}], "rule": "الاختلاف بعد البيان يوجب عذابين: دنيوي (الذل، التفرق، الضعف) وأخروي (النار، الغضب الإلهي).", "teacher": "يا طالبنا، الاختلاف بعد البيان له عاقبة مزدوجة: 1) في الدنيا: الذل، التفرق، الضعف، تسلط الأعداء، فساد الأمور. 2) في الآخرة: العذاب العظيم في النار. وقد قال تعالى: «إن الذين فرقوا دينهم وكانوا شيعا لست منهم في شيء». فالله يبرأ نبيه من المتفرقين، ويهددهم بعذاب أليم. هذا تحذير شديد، فالحذر الحذر من التفرق.", "chalkboard": ["الخطوة 1: العذاب الدنيوي: ذل، ضعف، تسلط الأعداء", "الخطوة 2: العذاب الأخروي: النار، الغضب الإلهي", "الخطوة 3: الآية: ﴿إِنَّ الَّذِينَ فَرَّقُوا دِينَهُمْ وَكَانُوا شِيَعًا﴾", "النتيجة: تحذير شديد من التفرق"], "feedback_q": "كيف نوفق بين تحذير الله من التفرق، وبين وجود المذاهب الفقهية؟", "feedback_a": "التفرق المذموم هو في الأصول (العقيدة، الثوابت). أما المذاهب الفقهية فهي اختلاف اجتهادي في الفروع، يحترم كل واحد فيه الآخر، ولا يكفره، ولا يضلله. فالأئمة الأربعة كانوا يتداولون العلم فيما بينهم باحترام. فالاختلاف المحمود في الفروع لا يسمى تفرقاً مذموماً."}, {"id": 31, "topic": "الاعتبار من الأمم السابقة", "difficulty": "متوسط", "location": "ص9، فقرة10", "question": "ما المقصود بـ«الاعتبار» في قوله تعالى محذراً من الأمم السابقة؟", "options": [{"text": "المرور بسرعة", "correct": false}, {"text": "اتخاذ العبرة من أحوالهم، فتجتنب ما أدى إلى هلاكهم", "correct": true}, {"text": "الاقتداء بهم", "correct": false}, {"text": "النسيان", "correct": false}], "rule": "الاعتبار: الاتعاظ بأحوال الأمم السابقة، فتجتنب ما أهلكهم وتسلك ما نجاها. وهو فرض عقل وشرع.", "teacher": "الطالب الحبيب، الاعتبار مأخوذ من العبور، كأنك تعبر من حالهم إلى عبرة في قلبك. فتتأمل في أحوالهم: لماذا ضعفت؟ لماذا هلكت؟ لماذا نجت؟ ثم تطبق ذلك على واقعك. والأمة اليوم مدعوة للاعتبار من سقوط الأندلس، وسقوط بغداد، وانهيار الخلافة، حتى لا تكرر أخطاءها. فمن لا يعتبر بتاريخه حكم عليه بتكرار مأساته.", "chalkboard": ["الخطوة 1: الاعتبار من العبور: عبرة في القلب", "الخطوة 2: تأمل الأحوال: أسباب الهلاك والنجاة", "الخطوة 3: التطبيق على الواقع", "النتيجة: من لا يعتبر بتاريخه يكرر مأساته"], "feedback_q": "ما الاعتبارات التي يجب على الأمة أخذها من سقوط الأندلس؟", "feedback_a": "1) خطر التفرق والتناحر الداخلي. 2) خطر الانغماس في الملذات ونسيان الجهاد. 3) خطر التآمر مع الأعداء ضد الإخوة. 4) خطر ضعف القيادة وغياب الوعي. 5) خطر التخلي عن الشريعة. 6) أهمية الوحدة والاستعداد. وكل هذه الاعتبارات تنطبق على واقعنا المعاصر."}, {"id": 32, "topic": "الاعتبار من الأمم السابقة", "difficulty": "صعب", "location": "ص9، فقرة10", "question": "كيف نطبق الاعتبار من الأمم السابقة في واقع الأمة الإسلامية المعاصر؟", "options": [{"text": "بنسيان الماضي تماماً", "correct": false}, {"text": "بدراسة أسباب سقوطهم واجتنابها، ودراسة أسباب نهضتهم واتباعها", "correct": true}, {"text": "بالتقليد الأعمى لهم", "correct": false}, {"text": "باليأس من الإصلاح", "correct": false}], "rule": "الاعتبار العملي = دراسة التاريخ + استخلاص العبر + تطبيقها على الواقع + اجتناب أسباب السقوط + اتباع أسباب النهضة.", "teacher": "يا بني، الاعتبار ليس مجرد شعور عاطفي بالأسى على الماضي، بل دراسة وتطبيق. فالأمة اليوم مدعوة لأن: 1) تدرس أسباب سقوط الأندلس وبغداد فتجتنبها. 2) تدرس أسباب نهضة صلاح الدين ومحمد الفاتح فتتبعها. 3) تدرس تجارب الإصلاح المعاصرة فتستفيد منها. وهذا يحتاج إلى مؤسسات بحثية، ومراكز دراسات، وخطط استراتيجية. فالاعتبار عمل مؤسسي لا فردي.", "chalkboard": ["الخطوة 1: دراسة التاريخ دراسة علمية", "الخطوة 2: استخلاص العبر: أسباب سقوط ونهضة", "الخطوة 3: التطبيق على الواقع المعاصر", "النتيجة: اعتبار مؤسسي لا فردي"], "feedback_q": "ما أسباب نهضة صلاح الدين الأيوبي التي يمكن للأمة اتباعها؟", "feedback_a": "1) التربية الإيمانية العميقة. 2) الوحدة السياسية تحت قيادة واحدة. 3) الاهتمام بالعلم والتربية. 4) الإعداد العسكري. 5) القدوة الحسنة في القيادة. 6) الصبر والمثابرة. 7) الإخلاص لله. 8) التخطيط الاستراتيجي طويل المدى."}, {"id": 33, "topic": "الاعتبار من الأمم السابقة", "difficulty": "صعب", "location": "ص9، فقرة10", "question": "ما العلاقة بين الاعتبار من الأمم السابقة وبين وحدة الأمة في الآيات 103-105؟", "options": [{"text": "لا علاقة", "correct": false}, {"text": "الآيات تأمر بالوحدة (103) ثم تحذر من التفرق بأمثلة الأمم (105)، فتربط العبرة بالأمر", "correct": true}, {"text": "الاعتبار مستقل عن الوحدة", "correct": false}, {"text": "التفرق جزء من الاعتبار", "correct": false}], "rule": "القرآن يربط الأمر بالوحدة (آية 103) بالتحذير من التفرق بأمثلة الأمم السابقة (آية 105)، فالعبرة مقترنة بالأمر.", "teacher": "تأمل يا طالبنا التسلسل البديع: 1) الآية 102: الأمر بالتقوى. 2) الآية 103: الأمر بالاعتصام بحبل الله والنهي عن التفرق. 3) الآية 104: الأمر بالدعوة. 4) الآية 105: التحذير من التفرق بأمثلة الأمم السابقة. فالله يأمر بالوحدة، ثم يضرب مثلاً من هلك بسبب التفرق، ليكون أبلغ في التحذير. هذا أسلوب قرآني بديع: الأمر + البرهان + التحذير.", "chalkboard": ["الخطوة 1: الآية 102: الأمر بالتقوى", "الخطوة 2: الآية 103: الأمر بالاعتصام والوحدة", "الخطوة 3: الآية 105: التحذير بأمثلة التفرق", "النتيجة: ترابط بديع بين الأمر والتحذير"], "feedback_q": "ما الحكمة من ضرب الأمثال بالأمم السابقة في القرآن؟", "feedback_a": "1) إقامة الحجة: الناس يرون عاقبة المخالفين. 2) التحذير العملي: الأمثال أبلغ من القواعد النظرية. 3) التثبيت: المؤمنون يثبتون على الحق لما يرون من عاقبة المبتدعين. 4) التربية: القصص القرآني خير معلم. 5) إظهار سنة الله: فالله لا يبدل سنته."}, {"id": 34, "topic": "قصة شاس بن قيس", "difficulty": "متوسط", "location": "ص9، فقرة11", "question": "من هو شاس بن قيس، وما ديانته في القصة المذكورة في سبب نزول الآيات؟", "options": [{"text": "صحابي مسلم", "correct": false}, {"text": "يهودي من قبيلة بني قينقاع", "correct": true}, {"text": "نصراني", "correct": false}, {"text": "مشرك من قريش", "correct": false}], "rule": "شاس بن قيس يهودي من بني قينقاع، حاقد على الإسلام، استغل الخلاف القديم بين الأوس والخزرج لإثارة الفتنة.", "teacher": "عزيزي الطالب، شاس بن قيس كان يهودياً حاقداً على الإسلام، من قبيلة بني قينقاع اليهودية في المدينة. كان يرى أن الإسلام جمع الأوس والخزرج بعد عداوة، فحقد على الإسلام وحاول إفساد هذا المجتمع الفتي. مرّ على مجلس فيه نفر من الأوس والخزرج يتحدثون، فأوعز إلى شاب يهودي أن يذكرهم بحروبهم القديمة (حرب بعاث)، فتنازعوا وتناولوا السلاح. فبلغ ذلك النبي صلى الله عليه وسلم فجاءهم غاضباً وذكّرهم بنعمة الإسلام.", "chalkboard": ["الخطوة 1: شاس بن قيس يهودي من بني قينقاع", "الخطوة 2: حاقد على الإسلام الذي وحّد الأوس والخزرج", "الخطوة 3: استغل ذكريات حروب الجاهلية لإثارة الفتنة", "النتيجة: محاولة تفريق المسلمين"], "feedback_q": "ما الصفة الغالبة على شاس بن قيس كما تظهر في القصة؟", "feedback_a": "الحقد الدفين، والكراهية للإسلام، والمكر والدهاء، واستغلال نقاط الضعف، وإثارة الفتنة الخفية. هذه صفات المنافقين وأعداء الإسلام في كل زمان، يحاولون إثارة الخلافات المذهبية أو القومية أو الإقليمية لتمزيق الأمة."}, {"id": 35, "topic": "قصة شاس بن قيس", "difficulty": "صعب", "location": "ص10، فقرة1", "question": "ما الأسلوب الذي استخدمه شاس بن قيس في التفريق بين الأوس والخزرج؟", "options": [{"text": "المواجهة المباشرة", "correct": false}, {"text": "إثارة ذكريات الجاهلية عن طريق شخص آخر بطريقة خفية", "correct": true}, {"text": "القوة المسلحة", "correct": false}, {"text": "الإقناع العلمي", "correct": false}], "rule": "أسلوب أعداء الإسلام: التفريق بطريقة خفية غير مباشرة، باستغلال الخلافات القديمة وإثارة العصبيات الجاهلية.", "teacher": "يا بني، تأمل دهاء شاس بن قيس: لم يواجه المسلمين مباشرة، بل استخدم أسلوباً خفياً: أوعز إلى شاب يهودي أن يجلس معهم ويذكرهم بحروبهم القديمة، فتناشت العصبية الجاهلية. هذا الأسلوب هو الذي يستخدمه أعداء الإسلام اليوم: إثارة النعرات الطائفية، والقومية، والمذهبية، عبر الإعلام والإنترنت. فالحذر الحذر من هذه الأساليب، وتذكر دائماً أن الإسلام وحّدنا بعد عداوة.", "chalkboard": ["الخطوة 1: أسلوب غير مباشر (عن طريق شاب يهودي)", "الخطوة 2: إثارة ذكريات الجاهلية (حرب بعاث)", "الخطوة 3: استغلال العصبية القبلية", "النتيجة: أسلوب خفي يصعب كشفه"], "feedback_q": "ما الأساليب المعاصرة المشابهة لأسلوب شاس بن قيس؟", "feedback_a": "1) الحملات الإعلامية التي تثير الخلافات المذهبية (سنة-شيعة). 2) النشرات المشبوهة التي تذكر بمظالم تاريخية. 3) الفيديوهات المفبركة على وسائل التواصل. 4) اختراق الحسابات لنشر الفتن. 5) القلم المأجور لكتابة مقالات طائفية. 6) استغلال الأزمات لإثارة النعرات."}, {"id": 36, "topic": "قصة شاس بن قيس", "difficulty": "متوسط", "location": "ص10، فقرة1", "question": "كيف كان رد فعل النبي صلى الله عليه وسلم حين بلغه ما حدث بين الأوس والخزرج؟", "options": [{"text": "تجاهل الأمر", "correct": false}, {"text": "خرج إليهم غاضباً وذكّرهم بنعمة الإسلام والأخوة، فألقوا السلاح", "correct": true}, {"text": "عاقبهم بشدة", "correct": false}, {"text": "طلب منهم القتال", "correct": false}], "rule": "أسلوب النبي صلى الله عليه وسلم في معالجة الفتن: التذكير بنعم الله (الإسلام، الأخوة) وإيقاظ العقل الإيماني، لا القمع.", "teacher": "الطالب الحبيب، تأمل حكمة النبي صلى الله عليه وسلم: لم يعاقب، بل ذكّر. خرج إليهم غاضباً وقال: «يا معشر المسلمين، أبدعوة الجاهلية وأنا بين أظهركم؟! كيف ترجعون إلى الجاهلية وقد أكرمكم الله بالإسلام، وقطع به عنكم أمر الجاهلية، وألف بينكم بعد الذي كان من العداوة؟». فتذكروا، فبكوا، وعانق بعضهم بعضاً، ثم انصرفوا مع النبي صلى الله عليه وسلم سامعين مطيعين. هذا هو العلاج النبوي: التذكير بالنعم لإيقاظ الإيمان.", "chalkboard": ["الخطوة 1: خروج النبي غاضباً وسرعة الاستجابة", "الخطوة 2: التذكير بنعمة الإسلام والأخوة", "الخطوة 3: إيقاظ العقل الإيماني: «كيف ترجعون إلى الجاهلية؟»", "النتيجة: ندم وعناق وانصرفوا سامعين مطيعين"], "feedback_q": "ما الدروس التربوية من معالجة النبي صلى الله عليه وسلم للفتنة؟", "feedback_a": "1) السرعة في معالجة الفتن قبل استفحالها. 2) التذكير بالنعم لا القمع. 3) إيقاظ العقل الإيماني. 4) المخاطبة الجماعية لا الفردية. 5) استخدام العاطفة الإيمانية. 6) الكلمة الطيبة أبلغ من العقوبة. 7) القدوة العملية (النبي نفسه جاءهم)."}, {"id": 37, "topic": "قصة شاس بن قيس", "difficulty": "صعب", "location": "ص10، فقرة2", "question": "ما المغزى الأهم من قصة شاس بن قيس في ضوء واقعنا المعاصر؟", "options": [{"text": "لا علاقة لها بالواقع", "correct": false}, {"text": "الحذر من أعداء الإسلام الذين يستغلون الخلافات الداخلية لإثارة الفتن", "correct": true}, {"text": "الأوس والخزرج قبائل منقرضة", "correct": false}, {"text": "اليهود فقط أعداؤنا", "correct": false}], "rule": "القصة درس دائم: أعداء الإسلام يستغلون الخلافات الداخلية (مذهبية، قومية، إقليمية) لإثارة الفتنة وتمزيق الأمة.", "teacher": "يا بني، القصة تتكرر اليوم بأشكال جديدة. أعداء الإسلام اليوم يستغلون: 1) الخلافات المذهبية (سنة-شيعة). 2) الخلافات القومية (عرب-عجم-أكراد-أتراك). 3) الخلافات الإقليمية (بين دول الجوار). 4) الخلافات السياسية (بين الأحزاب). وكلها لإضعاف الأمة وتفريقها. والحل ما فعله النبي صلى الله عليه وسلم: التذكير بالإسلام الذي جمعنا، والحذر من إثارة النعرات الجاهلية، واليقظة من المؤامرات.", "chalkboard": ["الخطوة 1: أعداء الإسلام يستغلون الخلافات الداخلية", "الخطوة 2: الخلافات المذهبية، القومية، الإقليمية، السياسية", "الخطوة 3: الهدف: تمزيق الأمة وإضعافها", "النتيجة: اليقظة والتذكير بالإسلام الجامع"], "feedback_q": "كيف نحمي أنفسنا ومجتمعاتنا من المؤامرات المشابهة؟", "feedback_a": "1) الوعي بخطورة الفتن. 2) التمسك بالهوية الإسلامية الجامعة. 3) التثبت من الأخبار قبل تصديقها. 4) تجنب نشر الأخبار المثيرة للفتنة. 5) التركيز على المشترك لا المختلف. 6) التربية الإيمانية. 7) رفض الخطاب الطائفي. 8) متابعة العلماء الربانيين."}, {"id": 38, "topic": "قصة شاس بن قيس", "difficulty": "صعب", "location": "ص10، فقرة3", "question": "ما العبرة من قول النبي صلى الله عليه وسلم للأوس والخزرج: «أبدعوة الجاهلية وأنا بين أظهركم؟»", "options": [{"text": "لا عبرة خاصة", "correct": false}, {"text": "وجود النبي صلى الله عليه وسلم ووجود الإسلام يلغي كل دعوات الجاهلية ويحرم الرجوع إليها", "correct": true}, {"text": "الجاهلية مفضلة", "correct": false}, {"text": "النبي لا يعرف الجاهلية", "correct": false}], "rule": "وجود الإسلام بين الناس نعمة تستلزم التخلي عن كل دعوات الجاهلية (القبلية، القومية، المذهبية).", "teacher": "يا طالبنا، تأمل قوة العبارة النبوية: «وأنا بين أظهركم؟!». أي: كيف ترجعون للجاهلية وأنتم مسلمون؟! وكيف تتنازعون والنبي بينكم يرشدكم؟! فوجود الإسلام نعمة عظيمة، ووجود النبي بينهم كان يدعوهم للتمسك بالإسلام. واليوم وإن لم يكن النبي بيننا بأشخاصه، فسنته بيننا، وكتاب الله بيننا، فلا عذر لنا في الرجوع إلى الجاهلية. فكل دعوة للقومية أو الطائفية هي دعوة جاهلية، يجب رفضها.", "chalkboard": ["الخطوة 1: وجود الإسلام + وجود النبي = نعمة عظيمة", "الخطوة 2: الرجوع للجاهلية مخالفة لهذه النعمة", "الخطوة 3: كل دعوة قبلية/قومية/طائفية = جاهلية", "النتيجة: التمسك بالإسلام وحده"], "feedback_q": "ما الصور المعاصرة لـ«دعوة الجاهلية» التي يجب الحذر منها؟", "feedback_a": "1) التعصب المذهبي وتكفير المخالف. 2) القومية المتعصبة (العروبة، الفارسية، التركية). 3) العصبية القبلية والحزبية. 4) الإقليمية (التعصب لدولة ضد أختها). 5) التعصب الرياضي المفرط. 6) التعصب الفكري (تقديس شخص). كل هذه دعوات جاهلية يجب الحذر منها."}, {"id": 39, "topic": "المفردات والمصطلحات", "difficulty": "متوسط", "location": "ص7، فقرة1", "question": "ما معنى كلمة «الزهراء»، أحد أسماء سورة آل عمران؟", "options": [{"text": "المضيئة", "correct": true}, {"text": "الطويلة", "correct": false}, {"text": "المختصرة", "correct": false}, {"text": "المكية", "correct": false}], "rule": "الزهراء = المضيئة. سورة آل عمران سميت بذلك لنورها وهدى ما فيها، كما في الحديث: «اقرؤوا الزهراوين: البقرة وآل عمران».", "teacher": "عزيزي الطالب، سورة آل عمران سميت «الزهراء» أي المضيئة، لنورها وما فيها من هدى وعلم وأحكام. وقال النبي صلى الله عليه وسلم في الحديث الذي رواه مسلم: «اقرؤوا الزهراوين: البقرة وآل عمران، فإنهما يأتيان يوم القيامة كأنهما غمامتان أو غيايتان أو فرقان من طير صواف، تحاجّان عن أصحابهما». فاحرص على قراءة هاتين السورتين فإنهما تشفعان لك يوم القيامة.", "chalkboard": ["الخطوة 1: الزهراء = المضيئة في اللغة", "الخطوة 2: سميت بذلك لنورها وهدى ما فيها", "الخطوة 3: الحديث: اقرؤوا الزهراوين (البقرة وآل عمران)", "النتيجة: فضل عظيم لقارئ السورتين"], "feedback_q": "ما معنى «الزهراوين» ولماذا جمعت سورتا البقرة وآل عمران بهذا الاسم؟", "feedback_a": "الزهراوين مثنى الزهراء، أي المضيئتان. جمعتا لأن كلاً منهما زهراء (مضيئة)، ولأنهما متجاورتان في المصحف، وكلتاهما مدنيتان، وفيهما من الأحكام والآداب ما يجعلهما نوراً للمسلم. وفيهما ذكر أهل الكتاب (بنو إسرائيل في البقرة، والنصارى في آل عمران)."}, {"id": 40, "topic": "المفردات والمصطلحات", "difficulty": "متوسط", "location": "ص7، فقرة2", "question": "ما عدد آيات سورة آل عمران؟", "options": [{"text": "150 آية", "correct": false}, {"text": "200 آية", "correct": true}, {"text": "100 آية", "correct": false}, {"text": "250 آية", "correct": false}], "rule": "سورة آل عمران مدنية، عدد آياتها 200 آية، وهي من طوال السور وأحد أسمائها الزهراء.", "teacher": "الطالب الحبيب، سورة آل عمران مدنية، أي نزلت في المدينة بعد الهجرة. عدد آياتها 200 آية. وهي من أطول سور القرآن (ترتيبها الثالث في المصحف بعد الفاتحة والبقرة). تناولت موضوعات كثيرة: العقيدة، وأهل الكتاب، وغزوة أحد، وآيات الربا، وآيات الاعتصام وحفظ الوحدة. فهي سورة جامعة لشؤون الأمة. احرص على تلاوتها وتدبر معانيها.", "chalkboard": ["الخطوة 1: سورة آل عمران مدنية", "الخطوة 2: عدد آياتها 200 آية", "الخطوة 3: ترتيبها الثالث في المصحف", "النتيجة: من طوال السور، جامعة لموضوعات الأمة"], "feedback_q": "لماذا سميت السورة بـ«آل عمران»؟", "feedback_a": "نسبة إلى ذكر قصة آل عمران فيها، وهم أسرة عمران والد مريم، وجدها، ومريم، وعيسى عليه السلام. فالسورة تناولت قصة مريم وعيسى، وردّ على النصارى في تأليه عيسى. فجاء اسمها منصبّاً على هذا الموضوع المهم."}, {"id": 41, "topic": "المفردات والمصطلحات", "difficulty": "متوسط", "location": "ص7، فقرة3", "question": "ما معنى كلمة ﴿حَبْلِ اللَّهِ﴾ في قوله تعالى ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا﴾؟", "options": [{"text": "الإسلام والقرآن الكريم", "correct": true}, {"text": "حبل مادي من السماء", "correct": false}, {"text": "طريق المدينة", "correct": false}, {"text": "الصحبة", "correct": false}], "rule": "حبل الله: الإسلام والقرآن الكريم. التمسك بهما أساس وحدة الأمة ونجاتها من التفرق.", "teacher": "يا بني، المفسرون اختلفوا في «حبل الله» على أقوال، أرجحها أنه الإسلام أو القرآن الكريم، وكلاهما متلازمان. فالقرآن دستور الإسلام، والإسلام تطبيق القرآن. فمن تمسك بالقرآن فهو متمسك بالإسلام. ولذلك قال ابن عباس: «حبل الله كتاب الله». وقال ابن مسعود: «القرآن حبل الله الممدود من السماء إلى الأرض». فتمسك بهذا الحبل ينجيك من الفتن.", "chalkboard": ["الخطوة 1: حبل الله معناه: الإسلام أو القرآن", "الخطوة 2: التفسير الأرجح: الإسلام والقرآن متلازمان", "الخطوة 3: ابن عباس: حبل الله كتاب الله", "النتيجة: التمسك بالقرآن = التمسك بالإسلام"], "feedback_q": "ما معاني «الحبل» في اللغة، وكيف تناسب المعنى الشرعي؟", "feedback_a": "الحبل في اللغة: السبب الذي يُتعلق به ويُعتصم به. وفي الشرع: الإسلام والقرآن هما سبب النجاة الذي يعتصم به المسلم. فالحبل المادي يحفظ من السقوط، وحبل الله (الإسلام) يحفظ من النار. والقرآن يربط الإنسان بالله، فسمي حبلاً لذلك."}, {"id": 42, "topic": "المفردات والمصطلحات", "difficulty": "متوسط", "location": "ص7، فقرة4", "question": "ما معنى «شفَا حُفرة من النار» في قوله ﴿كُنْتُمْ عَلَى شَفَا حُفْرَةٍ مِنَ النَّارِ﴾؟", "options": [{"text": "حافة النار وحروفها", "correct": true}, {"text": "وسط النار", "correct": false}, {"text": "بعيد عن النار", "correct": false}, {"text": "نار الجنة", "correct": false}], "rule": "شفَا الحفرة = حافتها وحرفها. والمشركون كانوا على حافة النار بكفرهم، فأنقذهم الله بالإسلام.", "teacher": "عزيزي الطالب، شفَا الحفرة هو حرفها وحافتها، أي قرب السقوط فيها. والمشركون كانوا قاب قوسين أو أدنى من النار بكفرهم وعداوتهم وحروبهم. فالإسلام نجّاهم من نار الدنيا (الفتن والحروب) ونار الآخرة (العذاب). وهذا يذكّرنا بنعمة الإسلام التي تستحق الشكر بالتمسك بها. فلا نفرط في هذه النعمة بعد معرفتها.", "chalkboard": ["الخطوة 1: شفَا الحفرة = حافتها وحرفها", "الخطوة 2: المشركون على حافة النار", "الخطوة 3: الإسلام أنقذهم من النار (دنيا وآخرة)", "النتيجة: نعمة الإسلام تستحق الشكر"], "feedback_q": "ما الذي يقابل «شفَا الحفرة من النار» في حالة الكفر؟", "feedback_a": "الكفر يضع صاحبه على حافة النار، فالكافر معرض للوقوع في النار في أي لحظة، في الدنيا (بغضب الله وتسليط الأعداء) وفي الآخرة (بالعذاب الأبدي). والإسلام أنقذ منه. فالكفر خطر دائم، والإسلام أمان دائم."}, {"id": 43, "topic": "المفردات والمصطلحات", "difficulty": "صعب", "location": "ص7، فقرة5", "question": "ما معنى ﴿فَأَلَّفَ بَيْنَ قُلُوبِكُمْ﴾ في الآية الكريمة؟", "options": [{"text": "جمع بين قلوبكم بالأخوة الإيمانية", "correct": true}, {"text": "أبعد بين القلوب", "correct": false}, {"text": "خلق القلوب", "correct": false}, {"text": "أنساكم القلوب", "correct": false}], "rule": "التأليف بين القلوب: جمعها بالأخوة الإيمانية بعد العداوة. وهو عمل رباني يصعب على البشر تحقيقه.", "teacher": "يا بني، تأمل كلمة «ألَّف»: من الألفة، أي الجمع. والله ألَّف بين قلوب الأوس والخزرج بعد عداوة دموية سنوات طويلة. هذا التأليف ليس بفعل بشري، بل بفعل رباني: «لو أنفقت ما في الأرض جميعاً ما ألفت بين قلوبهم ولكن الله ألف بينهم». فالأخوة الإيمانية أعظم من كل رابطة دنيوية. وهذا درس لنا: لا تفرّق بين المسلمين بأي دعوى جاهلية، فالله جمعنا بالإسلام.", "chalkboard": ["الخطوة 1: «ألَّف» من الألفة: جمع بين القلوب", "الخطوة 2: التأليف بين الأوس والخزرج معجزة إيمانية", "الخطوة 3: الأخوة الإيمانية أعظم الروابط", "النتيجة: لا تفرّق بين المسلمين بأي دعوى جاهلية"], "feedback_q": "ما الأسباب العملية للتأليف بين قلوب المسلمين اليوم؟", "feedback_a": "1) التركيز على المشترك من العقيدة. 2) الحوار البنّاء واحترام المخالف. 3) التعاون في المشاريع الخيرية. 4) الحج والعمرة حيث يلتقي المسلمون. 5) المؤتمرات الإسلامية. 6) الإعلام الموحِّد. 7) المناهج الدراسية الموحِّدة. 8) الابتعاد عن خطاب الكراهية."}, {"id": 44, "topic": "المفردات والمصطلحات", "difficulty": "متوسط", "location": "ص9، فقرة5", "question": "ما معنى «الخير» في قوله ﴿يَدْعُونَ إِلَى الْخَيْرِ﴾؟", "options": [{"text": "كل ما أمر به الشرع من عقيدة وأحكام وأخلاق", "correct": true}, {"text": "المال فقط", "correct": false}, {"text": "الطعام", "correct": false}, {"text": "الصحة", "correct": false}], "rule": "الخير في الآية: كل ما أمر به الشرع من عقيدة وأحكام وعبادات ومعاملات وأخلاق. وهو مرادف للمعروف.", "teacher": "الطالب الحبيب، الخير في الآية كلمة شاملة، تشمل: 1) العقيدة الصحيحة (التوحيد). 2) الأحكام الشرعية (العبادات والمعاملات). 3) الأخلاق الفاضلة (الصدق، الأمانة، الرحمة). 4) القيم الإنسانية (العدل، الإحسان، الكرامة). فالدعوة إلى الخير دعوة شاملة لكل ما فيه صلاح الإنسان في الدنيا والآخرة. وهذه الدعوة ليست خاصة بعبادة، بل تشمل حياة الإنسان كلها.", "chalkboard": ["الخطوة 1: الخير = ما أمر به الشرع", "الخطوة 2: يشمل: عقيدة، أحكام، أخلاق، قيم", "الخطوة 3: الدعوة إلى الخير دعوة شاملة", "النتيجة: شاملة لكل مجالات الحياة"], "feedback_q": "هل الدعوة إلى الخير تشمل الإصلاح الدنيوي؟ ولماذا؟", "feedback_a": "نعم، تشمل الإصلاح الدنيوي، لأن الإسلام دين شامل: دين ودنيا. فالدعوة إلى العدل، والإحسان في العمل، وإتقان الصناعة، والاكتشاف العلمي، ومساعدة الفقير، كلها من الخير. ومن ظن أن الدعوة إلى الخير محصورة في العبادات فقد ضيَّق واسعاً. فالإسلام يأمر بإعمار الأرض وإقامة العدل فيها."}, {"id": 45, "topic": "تطبيقات معاصرة", "difficulty": "صعب", "location": "ص10، فقرة4", "question": "كيف نطبق الآيات الكريمة 102-105 في قضية استخدام مواقع التواصل الاجتماعي؟", "options": [{"text": "الامتناع الكلي عن استخدامها", "correct": false}, {"text": "الحذر من بث الفتن، التثبت من الأخبار، تجنب الفُرقة والإفساد بين الناس", "correct": true}, {"text": "استخدامها بحرية دون قيود", "correct": false}, {"text": "استخدامها فقط للترفيه", "correct": false}], "rule": "استخدام مواقع التواصل: حذر من الفتن، تثبت من الأخبار، تجنب الفُرقة والإفساد، احترام قيم المجتمع وأخلاقه.", "teacher": "عزيزي الطالب، مواقع التواصل أداة ذات حدين: 1) حد نافع: نشر العلم، والدعوة، وصلة الرحم، وكفالة الأيتام، والتوعية. 2) حد ضار: نشر الإشاعات، وإثارة الفتن، والغيبة، والنميمة، والمحتوى المنافي للقيم. والآيات تحذرنا من: التفرق (103)، وإثارة النعرات (كما فعل شاس بن قيس)، والوقوع فيما يؤدي إلى النار (102). فاستخدم هذه المواقع بحكمة: تثبت من الأخبار، تجنب الفتن، لا تنشر ما يفرّق المسلمين، احفظ لسانك.", "chalkboard": ["الخطوة 1: مواقع التواصل أداة ذات حدين", "الخطوة 2: الحد النافع: نشر العلم والدعوة والخير", "الخطوة 3: الحد الضار: الإشاعات، الفتن، الغيبة، التفرق", "النتيجة: الحذر والتثبت والاتزان"], "feedback_q": "اذكر ثلاث ضوابط شرعية لاستخدام مواقع التواصل الاجتماعي.", "feedback_a": "1) التثبت من صحة الأخبار قبل النشر: «إن جاءكم فاسق بنبأ فتبينوا». 2) اجتناب الغيبة والنميمة والسب. 3) عدم نشر ما يثير الفتنة المذهبية أو القومية. 4) احترام خصوصية الآخرين وعدم انتهاكها. 5) تجنب المحتوى المخالف للشرع. 6) الإيجابية: نشر الخير والعلم. 7) ضبط الوقت وعدم الإفراط."}, {"id": 46, "topic": "تطبيقات معاصرة", "difficulty": "صعب", "location": "ص10، فقرة4", "question": "ما الصلة بين قصة شاس بن قيس وبين ظاهرة بث الفتن في مواقع التواصل المعاصرة؟", "options": [{"text": "لا صلة بينهما", "correct": false}, {"text": "القصة نموذج قديم لأسلوب بث الفتنة الذي يتكرر اليوم بصور مختلفة في مواقع التواصل", "correct": true}, {"text": "القصة تاريخ مضى لا علاقة له بالحاضر", "correct": false}, {"text": "مواقع التواصل تنشر الإسلام فقط", "correct": false}], "rule": "قصة شاس بن قيس نموذج متكرر: أسلوب بث الفتنة بإثارة الخلافات القديمة. واليوم يتكرر في مواقع التواصل بأشكال متعددة.", "teacher": "يا بني، القصة تتكرر اليوم بشكل أوسع. الذي فعله شاس بن قيس بفتنة واحدة في مجلس واحد، يفعله اليوم بعض المغرضين بفتن مئات في اليوم عبر مواقع التواصل: فيديوهات تثير العصبية القومية، تغريدات تذكر بمظالم تاريخية، مقالات تفرّق بين المذاهب، شائعات تضلل الجمهور. والاجتهاد الشيطاني واحد، والوسيلة تختلف. فاحذر أن تكون أداة طيعة في يد هؤلاء، ولا تنشر ما يفرّق المسلمين، وتذكر أن الإسلام جمعنا.", "chalkboard": ["الخطوة 1: شاس بن قيس: أسلوب بث الفتنة قديماً", "الخطوة 2: اليوم: أسلوب بث الفتنة بمئات الصور", "الخطوة 3: نفس الأسلوب الشيطاني، وسائل مختلفة", "النتيجة: الحذر من أن نكون أدوات فتنة"], "feedback_q": "ما المسؤولية الشرعية لمن يشارك في نشر الفتن دون قصد؟", "feedback_a": "يأثم من بثها ومن نقلها دون تثبت، لقوله صلى الله عليه وسلم: «كفى بالمرء كذباً أن يحدث بكل ما سمع». وقال تعالى: «إذ تلقونه بألسنتكم وتقولون بأفواهكم ما ليس لكم به علم». فالمسلم يتثبت قبل النشر، ولا يشارك في إثارة الفتن، ولو بنية حسنة. فالنية الحسنة لا تبرر الفعل السيئ."}, {"id": 47, "topic": "تطبيقات شاملة", "difficulty": "صعب", "location": "ص6-ص10", "question": "ما الإنجازات التي قام بها النبي صلى الله عليه وسلم بعد الهجرة لبناء المجتمع الإسلامي المتماسك؟", "options": [{"text": "بناء المسجد النبوي، المؤاخاة بين المهاجرين والأنصار، وثيقة المدينة، إنشاء سوق إسلامي", "correct": true}, {"text": "بناء القصور فقط", "correct": false}, {"text": "إقامة الجيش فقط", "correct": false}, {"text": "لا شيء يذكر", "correct": false}], "rule": "إنجازات النبي صلى الله عليه وسلم بعد الهجرة: 1) بناء المسجد (روحاني). 2) المؤاخاة (اجتماعي). 3) وثيقة المدينة (سياسي/قانوني). 4) السوق الإسلامي (اقتصادي). تكامل رائع.", "teacher": "الطالب الحبيب، حرص النبي صلى الله عليه وسلم على بناء مجتمع متكامل: 1) الروحاني: بناء المسجد النبوي، مركز العبادة والعلم. 2) الاجتماعي: المؤاخاة بين المهاجرين والأنصار، ليربط قلوبهم. 3) السياسي والقانوني: وثيقة المدينة، تنظمت العلاقة بين المسلمين وغيرهم. 4) الاقتصادي: إنشاء سوق إسلامي ينافس سوق يهود، ويرتكز على أحكام الإسلام (لا غش، لا ربا، لا احتكار). هذا تكامل رائع لبناء أمة.", "chalkboard": ["الخطوة 1: الجانب الروحاني: المسجد النبوي", "الخطوة 2: الجانب الاجتماعي: المؤاخاة", "الخطوة 3: الجانب السياسي: وثيقة المدينة", "الخطوة 4: الجانب الاقتصادي: السوق الإسلامي"], "feedback_q": "ما درس النهضة الذي نستفيده من إنجازات النبي صلى الله عليه وسلم؟", "feedback_a": "التكامل: النهضة لا تتحقق بالتركيز على جانب واحد (العبادة فقط أو الاقتصاد فقط)، بل بالتكامل بين كل الجوانب: الروحية، الاجتماعية، السياسية، الاقتصادية، العلمية، الأخلاقية. وكل بناء يهمل جانباً يبقى ناقصاً. وهذا ما تحتاج أمتنا اليوم: تكامل في النهضة."}, {"id": 48, "topic": "تطبيقات شاملة", "difficulty": "صعب", "location": "ص7-ص9", "question": "كيف يتكامل موضوع الآيات الأربعة (102-105) في بناء الأمة؟", "options": [{"text": "الآيات منفصلة لا تكامل بينها", "correct": false}, {"text": "التقوى (102) أساس، الوحدة (103) بناء، الدعوة (104) رسالة، التحذير (105) حماية", "correct": true}, {"text": "كل آية مستقلة عن الأخرى", "correct": false}, {"text": "لا علاقة بينها وبين بناء الأمة", "correct": false}], "rule": "تكامل الآيات: التقوى (أساس فردي) + الوحدة (بناء جماعي) + الدعوة (رسالة خارجية) + التحذير من التفرق (حماية). تكامل بديع.", "teacher": "يا طالبنا الحبيب، تأمل التكامل البديع في هذه الآيات الأربع: 1) الآية 102: التقوى (أساس فردي) – الأفراد المتقون. 2) الآية 103: الاعتصام بحبل الله ونبذ التفرق (بناء جماعي) – الأمة المتحدة. 3) الآية 104: الدعوة إلى الخير (رسالة خارجية) – الأمة الداعية. 4) الآية 105: التحذير من التفرق (حماية) – الأمة الحذرة من الانحراف. هذا تكامل: فرد + أمة + رسالة + حماية. فلا تقوى بلا وحدة، ولا وحدة بلا دعوة، ولا شيء بلا حماية من التفرق.", "chalkboard": ["الخطوة 1: الآية 102: التقوى (أساس فردي)", "الخطوة 2: الآية 103: الوحدة (بناء جماعي)", "الخطوة 3: الآية 104: الدعوة (رسالة خارجية)", "الخطوة 4: الآية 105: التحذير (حماية من التفرق)"], "feedback_q": "كيف نطبق هذا التكامل في حياتنا العملية؟", "feedback_a": "1) الفرد: تقوى الله في كل صغيرة وكبيرة. 2) الأسرة: تربية الأبناء على الأخوة. 3) المجتمع: تعاون على البر والتقوى. 4) الأمة: دعوة إلى الخير ونبذ التفرق. 5) الحماية: يقظة من المؤامرات، حفظ الوحدة. فكل فرد منا جزء من منظومة متكاملة، مسؤول عن موقعه."}, {"id": 49, "topic": "تطبيقات شاملة", "difficulty": "صعب", "location": "ص10، فقرة5", "question": "ما القيم المستفادة من الدرس، وكيف نطبقها في حياتنا؟", "options": [{"text": "القيم: الحرص على الوحدة، نبذ الفرقة، تقوى الله، الدعوة إلى الخير، اليقظة من الفتن", "correct": true}, {"text": "قيمة واحدة فقط: الصلاة", "correct": false}, {"text": "لا توجد قيم مستفادة", "correct": false}, {"text": "القيم خاصة بالصحابة", "correct": false}], "rule": "القيم المستفادة: الحرص على الوحدة، نبذ الفرقة، تقوى الله حق تقاته، الثبات على الإسلام، الدعوة إلى الخير، اليقظة من الفتن.", "teacher": "عزيزي الطالب، القيم المستفادة من الدرس كثيرة: 1) تقوى الله حق تقاته في كل أحوالك. 2) الثبات على الإسلام حتى الموت. 3) الحرص على وحدة المسلمين. 4) نبذ كل دعوة جاهلية (قبلية، قومية، مذهبية). 5) الدعوة إلى الخير بالحكمة. 6) اليقظة من مؤامرات أعداء الإسلام. 7) شكر نعمة الإسلام. 8) الحذر من مواقع التواصل في نشر الفتن. طبق هذه القيم في حياتك اليومية، فالإسلام عمل لا قول فقط.", "chalkboard": ["الخطوة 1: قيم فردية: التقوى، الثبات", "الخطوة 2: قيم جماعية: الوحدة، نبذ الفرقة", "الخطوة 3: قيم دعوية: الدعوة إلى الخير بالحكمة", "الخطوة 4: قيم وقائية: اليقظة من الفتن، الحذر"], "feedback_q": "اختر قيمة من القيم المستفادة، واذكر ثلاثة تطبيقات عملية لها في حياة طالب الصف الحادي عشر.", "feedback_a": "مثلاً قيمة «الوحدة»: 1) عدم التمييز بين الزملاء على أساس قومي أو مذهبي. 2) نصرة الزميل المظلوم ولو من خلفية مختلفة. 3) المشاركة في الأنشطة المدرسية الجماعية. 4) رفض النكات الطائفية. 5) التعاون مع زملاء من مختلف المحافظات. 6) الدفاع عن الأمة في مواقع التواصل."}, {"id": 50, "topic": "تطبيقات شاملة", "difficulty": "صعب", "location": "ص11، فقرة1", "question": "بناءً على ما ورد في تقويم الدرس، ما المعنى الذي يدل عليه لفظ ﴿فَأَلَّفَ﴾ في قوله تعالى ﴿فَأَلَّفَ بَيْنَ قُلُوبِكُمْ﴾؟", "options": [{"text": "فجمع", "correct": true}, {"text": "فباعد", "correct": false}, {"text": "فترك", "correct": false}, {"text": "فهدى", "correct": false}], "rule": "﴿فَأَلَّفَ﴾ معناها: فجمع بين قلوبكم بالأخوة الإيمانية. فالألفة جمع، وهي معجزة ربانية في تأليف القلوب.", "teacher": "يا بني، هذا السؤال من تقويم الدرس في الكتاب. والإجابة الصحيحة: «فجمع». فالإلفة هي الجمع، والتأليف هو الجمع بين الأشياء المتفرقة. والله ألَّف بين قلوب الأوس والخزرج بعد عداوة دموية طويلة، فجمعها بالأخوة الإيمانية. هذه معجزة ربانية، فالبشر لا يستطيعون جمع القلوب المتنافرة إلا بإذن الله. فلذلك احرص على ما يجمع القلوب (الإيمان، الأخوة، الإحسان) واحذر مما يفرقها (الأنانية، الحقد، التعصب).", "chalkboard": ["الخطوة 1: ﴿فَأَلَّفَ﴾ مأخوذة من الألفة", "الخطوة 2: الألفة = الجمع", "الخطوة 3: التأليف بين القلوب معجزة ربانية", "النتيجة: ﴿فَأَلَّفَ﴾ = فجمع"], "feedback_q": "ما الفرق بين «الجمع» المادي و«التأليف» بين القلوب؟", "feedback_a": "الجمع المادي: ضم الأجساد في مكان واحد (يمكن للبشر). التأليف بين القلوب: ضم القلوب على المودة والمحبة (لا يقدر عليه إلا الله). فالناس قد يجتمعون في مكان وقلوبهم متفرقة، وقد يتفرقون في الأجساد وقلوبهم متآلفة. فالألفة قلبية لا جسدية."}];
+const TEACHER_IMG = "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4QE+RXhpZgAASUkqACQBAABBU0NJSQAAAHsiQUlHQyI6eyJMYWJlbCI6IjEiLCJDb250ZW50UHJvZHVjZXIiOiIwMDExOTExMTAxMDhNQTAxS1AyVDVVMDAwMDAiLCJQcm9kdWNlSUQiOiIyMDI2MDcwMTE2MTAwNDFjZDNhYjYyNDhlNjQ2ZDMiLCJDb250ZW50UHJvcGFnYXRvciI6IjAwMTE5MTExMDEwOE1BMDFLUDJUNVUwMDAwMCIsIlByb3BhZ2F0ZUlEIjoiMjAyNjA3MDExNjEwMDQxY2QzYWI2MjQ4ZTY0NmQzIiwiUmVzZXJ2ZWRDb2RlMSI6IjFjOTQiLCJSZXNlcnZlZENvZGUyIjoiYTc4OCJ9fQEAhpIHAAoBAAAIAAAAAAAAAAEAaYcEAAEAAAASAQAAAAAAAP/bAEMACAYGBwYFCAcHBwkJCAoMFA0MCwsMGRITDxQdGh8eHRocHCAkLicgIiwjHBwoNyksMDE0NDQfJzk9ODI8LjM0Mv/bAEMBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIBAAEAAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APawc0tJS1xnSLiigUUAFFFFABRRRTAKKKKADFFFFIApM0tFABRRRQAUmKWkzQAtFFFABSUUtAxKKKWgAooooEFFFJQMKKWigAooooEFLikooAKKKKACiiigAooooAKKKKBhRRRQAUlFFABRRRQAUUtFABRRRQIMUUUUDDFGKBRQIMUmKKWgYmKMUtFACbaMUtFACYo2iloxQITFG2lzRQMSlxRS0CExSYp1FADdtGKWloAbijFLRQAmKMUtFAxMUbaXFGKAG4pcUYooATFLilooATFFLRQA3bRinUYoAbto20tFACYFGKWigAxS4oooAbtpcUtJQAYFGBRS0ANxS4opRQAmKMUtFACYowKU0lACBRS4opcUAJgUYFLRQAmKMUtIKADFGKWigQmKMUtFAxMClxRSUAGBRilooATaKXAoooEG2k20tLmgBMCjFFFACEUuKWkoAMUmKWigApGFLSN1oAKdSUUAFFJS0CCiiloGJRS0YoASiiigAooooAKKKKYBiiikpALRRijFABSUuKM0AFFFFAwooooAKKKKACiiigAooooAKBRS0CCiiigBMUUtFACUUUtACUUUUDCiiigAooooAWkopaBCUUUUDCiiigBKWiigAooooAKKKKACiiigAooooAKKKKBC0UlFAC0lFLQAlFFLQAUlFFABRilooASig0UAFFFFAwooooEFFFFABRilpKACiiigYlLRRQIWmmlpaBjcUtJS0AFFFFABRRRQAUUUUCCkpaKBiUtFFAgozRRQAUUUlAxaTNLRQIKKKKAExS0UUAFFFFABS0lFABRRRQAUUUUAFFFFAwpaSigQUUUUAFFFFAAKRqdSGgAooooEFFFFMAoopRQAlFLmigYlFJS0hCCloopgFL2pKBQCCilpM0gCiiigAooooAKKKKBhRRRQAUUUUAFFFFAwooooAWkzS0UCEoxRRigAopc0lABRRRQAtJRRQAUUUUAFFFFABRRRQAUUlLQAUUUUAFFFFAwooooAKKKKAClzSUUAFFFFAgozRRQAUUUUAFFFFAC0lFLQAlFFFABRRRQAtJRRQIKKKMUDCilpKACiiigYUUYpaBBSUlLQAUUGigAooooATFLRSUALRRRQAUUmaM0ALRSZooAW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";
+
+let currentIdx = 0;
+let answers = new Array(QUESTIONS.length).fill(null); // null = لم يجب، رقم الخيار
+let score = 0;
+
+// ألوان البدائل
+const OPTION_COLORS = ['pink', 'sky', 'emerald', 'amber'];
+const OPTION_LETTERS = ['أ', 'ب', 'ج', 'د'];
+
+// بدء الاختبار
+function startQuiz() {
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('navButtons').style.display = 'flex';
+    currentIdx = 0;
+    renderQuestion();
+}
+
+// عرض السؤال الحالي
+function renderQuestion() {
+    const q = QUESTIONS[currentIdx];
+    const answered = answers[currentIdx] !== null;
+    
+    // بناء البدائل
+    let optionsHtml = '';
+    q.options.forEach((opt, i) => {
+        const color = OPTION_COLORS[i];
+        const letter = OPTION_LETTERS[i];
+        const isCorrect = opt.correct;
+        const isSelected = answers[currentIdx] === i;
+        
+        let classes = ['option'];
+        let markHtml = '';
+        
+        if (answered) {
+            classes.push('answered');
+            if (isCorrect) {
+                classes.push('correct-answer');
+                markHtml = '<div class="option-mark mark-correct">✓</div>';
+            } else if (isSelected) {
+                classes.push('wrong-answer');
+                markHtml = '<div class="option-mark mark-wrong">✗</div>';
+            } else {
+                markHtml = '<div class="option-mark"></div>';
+            }
+        }
+        
+        optionsHtml += `
+            <div class="${classes.join(' ')}" data-color="${color}" onclick="selectAnswer(${i})">
+                <div class="option-letter">${letter}</div>
+                <div class="option-text">${opt.text}</div>
+                ${markHtml}
+            </div>
+        `;
+    });
+    
+    // رسالة الإجابة
+    let feedbackHtml = '';
+    if (answered) {
+        const selOpt = q.options[answers[currentIdx]];
+        if (selOpt.correct) {
+            feedbackHtml = '<div class="answer-feedback feedback-correct show">🎉 إجابة صحيحة! أحسنت</div>';
+        } else {
+            const correctOpt = q.options.find(o => o.correct);
+            feedbackHtml = `<div class="answer-feedback feedback-wrong show">❌ إجابة خاطئة. الإجابة الصحيحة: ${correctOpt.text}</div>`;
+        }
+    }
+    
+    // قسم الشرح (يظهر بعد الإجابة)
+    let explanationHtml = '';
+    if (answered) {
+        let stepsHtml = '';
+        q.chalkboard.forEach(step => {
+            stepsHtml += `<div class="chalkboard-step"><span class="step-bullet">▸</span> ${step}</div>`;
+        });
+        
+        explanationHtml = `
+        <div class="explanation-section show">
+            <div class="explanation-header">🎓 الشرح الكامل — اظهر بعد الإجابة</div>
+            
+            <div class="golden-rule-box">
+                <div class="crown">👑</div>
+                <div class="rule-label">القاعدة الذهبية</div>
+                <div class="rule-divider"></div>
+                <div class="rule-content">${q.rule}</div>
+            </div>
+            
+            <div class="teacher-explanation">
+                <div class="teacher-avatar">
+                    <img src="${TEACHER_IMG}" alt="المعلم" />
+                    <div class="teacher-name">المعلم</div>
+                </div>
+                <div class="teacher-content">
+                    <div class="teacher-title">🎓 شرح المعلم</div>
+                    <div class="teacher-text">${q.teacher}</div>
+                </div>
+            </div>
+            
+            <div class="chalkboard-container">
+                <div class="chalkboard-frame">
+                    <div class="chalkboard-inner">
+                        <div class="chalkboard-title">🟢 السبورة الخضراء — خطوات الحل</div>
+                        <div class="chalkboard-divider"></div>
+                        <div class="chalkboard-steps">
+                            ${stepsHtml}
+                        </div>
+                    </div>
+                    <div class="chalk-tray">
+                        <div class="chalk-piece"></div>
+                        <div class="chalk-piece white"></div>
+                        <div class="eraser"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feedback-box">
+                <div class="feedback-header">
+                    <span class="feedback-icon">💬</span>
+                    <span class="feedback-title">سؤال التغذية الراجعة</span>
+                </div>
+                <div class="feedback-question">${q.feedback_q}</div>
+                <div class="feedback-answer">
+                    <span class="answer-label">✔ الإجابة:</span>
+                    <span class="answer-text">${q.feedback_a}</span>
+                </div>
+            </div>
+        </div>
+        `;
+    }
+    
+    const diffClass = q.difficulty === 'متوسط' ? 'difficulty-medium' : 'difficulty-hard';
+    const diffIcon = q.difficulty === 'متوسط' ? '★' : '★★★';
+    
+    document.getElementById('questionContainer').innerHTML = `
+        <div class="question-card">
+            <div class="question-header">
+                <div class="q-number">سؤال ${q.id}</div>
+                <div class="q-meta">
+                    <span class="meta-chip ${diffClass}">${diffIcon} ${q.difficulty}</span>
+                    <span class="meta-chip meta-location">📍 ${q.location}</span>
+                    <span class="meta-chip meta-topic">📖 ${q.topic}</span>
+                </div>
+            </div>
+            
+            <div class="question-text">
+                <div class="q-icon">❓</div>
+                <div class="q-body">${q.question}</div>
+            </div>
+            
+            <div class="options-container">
+                <div class="options-title">البدائل (اختر الإجابة الصحيحة):</div>
+                ${optionsHtml}
+            </div>
+            
+            ${feedbackHtml}
+            
+            ${explanationHtml}
+        </div>
+    `;
+    
+    // تحديث العدّادات
+    document.getElementById('qCounter').textContent = `${currentIdx + 1} / ${QUESTIONS.length}`;
+    document.getElementById('prevBtn').disabled = currentIdx === 0;
+    document.getElementById('nextBtn').textContent = currentIdx === QUESTIONS.length - 1 ? 'إنهاء' : 'التالي';
+    
+    // تحديث شريط التقدم
+    const answeredCount = answers.filter(a => a !== null).length;
+    const progress = (answeredCount / QUESTIONS.length) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('answeredCounter').textContent = `${answeredCount} / ${QUESTIONS.length}`;
+    document.getElementById('scoreCounter').textContent = `⭐ ${score}`;
+    
+    // التمرير للأعلى
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// اختيار إجابة
+function selectAnswer(idx) {
+    if (answers[currentIdx] !== null) return; // لا يمكن تغيير الإجابة
+    
+    answers[currentIdx] = idx;
+    const q = QUESTIONS[currentIdx];
+    if (q.options[idx].correct) {
+        score++;
+    }
+    renderQuestion();
+}
+
+// السؤال التالي
+function nextQuestion() {
+    if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+    } else {
+        showFinishScreen();
+    }
+}
+
+// السؤال السابق
+function prevQuestion() {
+    if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+    }
+}
+
+// شاشة النهاية
+function showFinishScreen() {
+    const total = QUESTIONS.length;
+    const percentage = Math.round((score / total) * 100);
+    let message = '';
+    if (percentage >= 90) message = '🏆 ممتاز! أداء رائع';
+    else if (percentage >= 75) message = '🎉 جيد جداً';
+    else if (percentage >= 60) message = '👍 جيد';
+    else message = '💪 تحتاج لمزيد من المراجعة';
+    
+    document.getElementById('questionContainer').innerHTML = `
+        <div class="finish-screen">
+            <h2>تم الانتهاء! 🎓</h2>
+            <div style="font-size: 18px; margin-bottom: 14px;">${message}</div>
+            
+            <div class="score-display">
+                <div class="score-num">${score}/${total}</div>
+                <div class="score-label">الدرجة النهائية (${percentage}%)</div>
+            </div>
+            
+            <div style="font-size: 14px; margin-bottom: 16px;">
+                أجبت على ${answers.filter(a => a !== null).length} سؤال من أصل ${total}
+            </div>
+            
+            <button class="restart-btn" onclick="restart()">
+                🔄 إعادة الاختبار
+            </button>
+            
+            <button class="restart-btn" onclick="window.print()" style="margin-right: 10px;">
+                🖨️ طباعة PDF
+            </button>
+        </div>
+    `;
+    document.getElementById('navButtons').style.display = 'none';
+}
+
+// إعادة الاختبار
+function restart() {
+    answers = new Array(QUESTIONS.length).fill(null);
+    score = 0;
+    currentIdx = 0;
+    document.getElementById('questionContainer').innerHTML = `
+        <div class="start-screen" id="startScreen">
+            <h1>بنك الأسئلة التفاعلي</h1>
+            <div class="subtitle">50 سؤالاً متوسطاً وصعباً مع الشرح الكامل</div>
+            
+            <div class="unit-info">
+                <div style="font-size: 14px; color: var(--gold-light); margin-bottom: 6px;">الوحدة الأولى • الدرس الأول</div>
+                <div style="font-size: 20px; font-weight: 700; font-family: 'Amiri', serif;">سورة آل عمران، الآيات الكريمة (102-105)</div>
+            </div>
+            
+            <button class="start-btn" onclick="startQuiz()">
+                <span>ابدأ من جديد</span>
+                <span>←</span>
+            </button>
+        </div>
+    `;
+    document.getElementById('navButtons').style.display = 'none';
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('answeredCounter').textContent = '0 / 50';
+    document.getElementById('scoreCounter').textContent = '⭐ 0';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// التنقل بلوحة المفاتيح
+document.addEventListener('keydown', function(e) {
+    if (document.getElementById('navButtons').style.display === 'none') return;
+    if (e.key === 'ArrowLeft') nextQuestion();
+    if (e.key === 'ArrowRight') prevQuestion();
+    if (e.key >= '1' && e.key <= '4') {
+        const idx = parseInt(e.key) - 1;
+        if (answers[currentIdx] === null) selectAnswer(idx);
+    }
+});
+</script>
+
+</body>
+</html>
